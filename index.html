@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 열 지킴이 · 버전 선택</title>
+<meta name="description" content="만 0~36개월 영유아 보호자를 위한 발열 대처 부모교육 콘텐츠. 원본 버전(v1)과 업그레이드 버전(v2)을 골라서 볼 수 있어요.">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFF8EE; --ink:#2F3A3A; --ink-soft:#7a6a55; --card:#fff;
+  --red:#E5533D; --line:#F0E2CC; --soft:#FDEFD9;
+}
+*{box-sizing:border-box;min-width:0}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+main{max-width:620px;margin:0 auto;padding:28px 16px 48px}
+header{text-align:center;padding:14px 0 22px}
+header .eyebrow{margin:0 0 6px;font-weight:800;font-size:14px;color:var(--ink-soft);letter-spacing:.01em}
+header h1{margin:0;font-size:34px;line-height:1.15;color:var(--red);letter-spacing:-.01em}
+header p.sub{margin:8px 0 0;font-weight:700;color:var(--ink-soft);font-size:15px}
+.pick{margin:0 0 10px;font-weight:800;font-size:14px;color:var(--ink-soft)}
+a.card{
+  display:block;text-decoration:none;color:inherit;background:var(--card);
+  border:3px solid var(--line);border-radius:24px;padding:20px 20px 18px;margin:0 0 14px;
+  box-shadow:0 8px 24px rgba(120,80,50,.06);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 14px 30px rgba(120,80,50,.12);border-color:#e8d3b5;outline:none}
+.card .tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:.02em;padding:4px 10px;border-radius:999px;background:var(--soft);color:#8a5a1f}
+.card.v2 .tag{background:#E6F3EC;color:#1f6b4a}
+.card h2{margin:10px 0 4px;font-size:23px;line-height:1.25}
+.card p{margin:0;font-size:14.5px;font-weight:600;color:var(--ink-soft)}
+.card .go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}
+.card .go b{font-size:15px;font-weight:900}
+.card .go code{font-size:12.5px;color:#8a7a66;background:#FBF3E7;padding:3px 8px;border-radius:8px;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+footer{margin-top:26px;text-align:center;font-size:12.5px;color:#9b8b76;line-height:1.7}
+footer b{color:#7a6a55}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">만 0~36개월 영유아 보호자를 위한</p>
+    <h1>우리 아이 열 지킴이</h1>
+    <p class="sub">월령별 발열 대처 · 집에서 돌보기 · 병원 찾기</p>
+  </header>
+
+  <p class="pick">어느 버전으로 볼까요?</p>
+
+  <a class="card v1" href="./v1.html">
+    <span class="tag">원본 · 첫 버전</span>
+    <h2>📖 열 지킴이 (기본)</h2>
+    <p>카드뉴스 8장 · 연습 게임 6가지 상황 · 판단 도우미 — 처음 만든 3개 탭 구성 그대로예요.</p>
+    <div class="go"><b>원본 열기 →</b><code>v1.html</code></div>
+  </a>
+
+  <a class="card v2" href="./v2.html">
+    <span class="tag">업그레이드 · 추천</span>
+    <h2>🌡️ 열 지킴이 v2 (부모교육용)</h2>
+    <p>오해 깨기 OX · 카드뉴스 8장 · 밤 11시 30초 타임어택 · 판단 도우미 · 1분 열 기록표 — 5개 탭으로 늘렸어요.</p>
+    <div class="go"><b>v2 열기 →</b><code>v2.html</code></div>
+  </a>
+
+  <footer>
+    아동간호학1 조별과제 교육 콘텐츠 · 등장 상황은 모두 가상 사례예요 · 개인정보를 저장하지 않아요<br>
+    <b>제작: 아동간호학1 ○조</b>
+  </footer>
+</main>
+</body>
+</html>

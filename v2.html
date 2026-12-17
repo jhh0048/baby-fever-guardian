@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fdf6ef">
+<title>우리 아이 열 지킴이 v2 · 부모교육</title>
+<meta name="description" content="만 0~36개월 영유아 보호자를 위한 월령별 발열 대처·집에서 돌보기·병원 찾기 인터랙티브 부모교육 (아동간호학1 조별과제)">
+<style>
+/* ============================================================
+   우리 아이 열 지킴이 v2 — 단독 HTML (외부 라이브러리 없음)
+   ============================================================ */
+:root{
+  --bg:#fdf6ef;
+  --bg2:#f8ecdf;
+  --card:#ffffff;
+  --ink:#2c2421;
+  --ink-soft:#6f605a;
+  --ink-faint:#9b8b83;
+  --line:#efe0d3;
+  --line-soft:#f6ece2;
+  --brand:#cf4630;
+  --brand-deep:#a83524;
+  --brand-soft:#fdeae3;
+  --green:#2f5d4e;
+  --green-soft:#e5f1ea;
+  --amber:#b97b14;
+  --amber-soft:#fdf1d6;
+  --blue:#2f6b8f;
+  --blue-soft:#e6f0f6;
+  --danger:#c0392b;
+  --danger-soft:#fbe6e2;
+  --shadow:0 10px 30px rgba(120,80,50,.08), 0 2px 6px rgba(120,80,50,.05);
+  --shadow-lg:0 18px 48px rgba(120,80,50,.13), 0 3px 10px rgba(120,80,50,.06);
+  --r:22px;
+  --r-sm:14px;
+  --font: 'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Helvetica Neue',Arial,sans-serif;
+  --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,'D2Coding',monospace;
+}
+body.night{
+  --bg:#0e1626;
+  --bg2:#0a111d;
+  --card:#17233a;
+  --ink:#e9f0fa;
+  --ink-soft:#a9b8cf;
+  --ink-faint:#7c8ca6;
+  --line:#26344e;
+  --line-soft:#1e2b42;
+  --brand:#ff8a63;
+  --brand-deep:#ffab8c;
+  --brand-soft:#33202a;
+  --green:#7fd6b2;
+  --green-soft:#122c26;
+  --amber:#ffc761;
+  --amber-soft:#2c2415;
+  --blue:#8fc6e8;
+  --blue-soft:#122433;
+  --danger:#ff7b6b;
+  --danger-soft:#33191a;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --shadow-lg:0 18px 48px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:
+    radial-gradient(1200px 520px at 50% -160px, var(--bg2), transparent 70%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.62;
+  letter-spacing:-.01em;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  font-size:16px;
+  transition:background .5s ease, color .35s ease;
+  min-height:100vh;
+  -webkit-tap-highlight-color:transparent;
+}
+body.night{background:radial-gradient(900px 420px at 50% -120px,#1b2740,transparent 70%),var(--bg)}
+img{max-width:100%}
+button{font-family:inherit}
+a{color:var(--brand);text-underline-offset:3px}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 72px}
+@media(min-width:760px){ .wrap{padding:34px 26px 90px} }
+
+/* ---------- header ---------- */
+.hero{text-align:center;margin:6px 0 18px}
+.kicker{
+  display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.06em;
+  color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:5px 13px;
+}
+h1{
+  font-size:clamp(26px,6.2vw,40px);line-height:1.22;margin:12px 0 6px;font-weight:800;
+  letter-spacing:-.03em;color:var(--brand);
+}
+.hero .sub{margin:0;color:var(--ink-soft);font-size:clamp(13.5px,3.4vw,15.5px)}
+.hero .sub b{color:var(--ink);font-weight:700}
+
+/* ---------- step tabs ---------- */
+.tabbar{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:18px 0 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);
+  padding:9px 14px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;
+  transition:transform .15s, background .2s, color .2s, border-color .2s, box-shadow .2s;
+  white-space:nowrap;
+}
+.tab .num{
+  display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:var(--line-soft);color:var(--ink-faint);font-size:11px;font-weight:800;
+}
+.tab:hover{border-color:var(--brand);color:var(--brand)}
+.tab[aria-selected="true"]{
+  background:var(--green);border-color:var(--green);color:#fff;box-shadow:var(--shadow);
+}
+.tab[aria-selected="true"] .num{background:rgba(255,255,255,.22);color:#fff}
+.tab .done{display:none;color:#8ef0c4;font-size:12px}
+.tab.is-done .done{display:inline}
+.tab.is-done .num{display:none}
+body.night .tab[aria-selected="true"]{color:#0b1524}
+body.night .tab[aria-selected="true"] .num{background:rgba(0,0,0,.14);color:#0b1524}
+body.night .tab .done{color:#0b1524}
+
+/* ---------- panels ---------- */
+.panel{display:none;animation:fade .32s ease both}
+.panel.is-active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+.panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:14px 2px 14px}
+.panel-head h2{margin:0;font-size:clamp(18px,4.6vw,23px);letter-spacing:-.03em;line-height:1.3}
+.panel-head .hint{font-size:12.5px;color:var(--ink-faint);text-align:right;line-height:1.5}
+
+/* ---------- generic bits ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.btn{
+  appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  padding:12px 18px;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .12s, box-shadow .2s, background .2s, border-color .2s, color .2s;
+  text-decoration:none;line-height:1.3;
+}
+.btn,.btn:link,.btn:visited,.btn:hover,.btn:focus{text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{padding:8px 13px;font-size:13px;border-radius:11px}
+.btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.next-row{display:flex;justify-content:flex-end;gap:10px;margin:22px 2px 0;flex-wrap:wrap}
+.note{
+  font-size:12.5px;color:var(--ink-soft);background:var(--line-soft);
+  border-radius:12px;padding:11px 13px;line-height:1.6;
+}
+.tag{
+  display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand);
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- card news ---------- */
+.cnews{position:relative}
+.cslide{display:none}
+.cslide.is-active{display:flex}
+.cslide{
+  flex-direction:column;min-height:min(64vh,470px);
+  padding:clamp(22px,5vw,38px);
+  border-radius:var(--r);background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+}
+.cslide::after{
+  content:'';position:absolute;inset:auto -60px -80px auto;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, var(--brand-soft), transparent 70%);opacity:.85;pointer-events:none;
+}
+.c-no{font-size:12.5px;font-weight:800;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:14px}
+.c-no b{color:var(--brand)}
+.cslide h3{
+  font-size:clamp(21px,5.4vw,31px);line-height:1.28;margin:0 0 14px;letter-spacing:-.035em;font-weight:800;
+}
+.cslide h3 .accent{color:var(--brand)}
+.cslide .lead{font-size:clamp(15.5px,4vw,19px);font-weight:700;line-height:1.55;margin:0 0 16px;color:var(--ink)}
+.cslide .lead mark{background:linear-gradient(transparent 58%,var(--amber-soft) 58%);color:inherit;padding:0 2px}
+.cslide p.body{margin:0;color:var(--ink-soft);font-size:14.5px}
+.cslide ul.bullets{margin:6px 0 0;padding:0;list-style:none}
+.cslide ul.bullets li{
+  position:relative;padding-left:22px;margin:9px 0;font-size:14.5px;color:var(--ink);line-height:1.6;
+}
+.cslide ul.bullets li::before{
+  content:'·';position:absolute;left:6px;top:-2px;color:var(--brand);font-weight:900;font-size:20px;
+}
+.cslide .emoji-row{
+  margin-top:auto;padding-top:26px;display:flex;gap:14px;justify-content:center;align-items:flex-end;
+  font-size:clamp(38px,10vw,58px);filter:drop-shadow(0 8px 14px rgba(120,80,50,.14));
+}
+table.temp{margin:6px 0 16px;border-collapse:separate;border-spacing:0 7px;width:100%}
+table.temp th,table.temp td{text-align:left;padding:11px 14px;font-size:14.5px}
+table.temp tr th{background:var(--line-soft);border-radius:12px 0 0 12px;font-weight:700;width:42%;color:var(--ink-soft)}
+table.temp tr td{background:var(--brand-soft);border-radius:0 12px 12px 0;font-weight:800;color:var(--brand-deep);font-size:15px}
+.ageblocks{display:grid;gap:11px;margin-top:4px}
+.ageblock{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--line-soft)}
+.ageblock .ab-t{font-weight:800;font-size:14.5px;margin-bottom:4px;display:flex;gap:8px;align-items:center}
+.ageblock .ab-t .pill{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--card);color:var(--brand);font-weight:800}
+.ageblock.danger{background:var(--danger-soft);border-color:rgba(192,57,43,.24)}
+.ageblock.danger .ab-t{color:var(--danger)}
+.ageblock.caution{background:var(--amber-soft);border-color:rgba(185,123,20,.25)}
+.ageblock.ok{background:var(--green-soft);border-color:rgba(47,93,78,.2)}
+.ageblock p{margin:0;font-size:13.8px;color:var(--ink);line-height:1.55}
+.redlist{margin:4px 0 0;padding:0;list-style:none;counter-reset:rl}
+.redlist li{
+  position:relative;padding:11px 12px 11px 44px;margin:8px 0;border-radius:13px;
+  background:var(--danger-soft);font-size:14.3px;font-weight:600;line-height:1.5;counter-increment:rl;
+}
+.redlist li::before{
+  content:counter(rl);position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:50%;background:var(--danger);color:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:800;
+}
+.callbadge{
+  margin-top:14px;display:flex;align-items:center;gap:12px;border-radius:14px;padding:12px 16px;
+  background:var(--danger);color:#fff;font-weight:800;font-size:15px;width:fit-content;
+}
+.callbadge .big{font-size:22px}
+.places{display:grid;gap:10px;margin-top:4px}
+.place{border-radius:15px;padding:13px 15px;border:1px solid var(--line);background:var(--line-soft)}
+.place .pt{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.place p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.55}
+.place.emerg{background:var(--danger-soft);border-color:rgba(192,57,43,.22)}
+.place.emerg .pt{color:var(--danger)}
+.place.moon{background:var(--blue-soft);border-color:rgba(47,107,143,.22)}
+.place.moon .pt{color:var(--blue)}
+.place.clinic{background:var(--green-soft);border-color:rgba(47,93,78,.2)}
+.place.clinic .pt{color:var(--green)}
+.srcs{margin:0;padding-left:20px;font-size:13.2px;color:var(--ink-soft);line-height:1.7}
+.srcs li{margin:5px 0}
+.prodinfo{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.4px;color:var(--ink-faint);line-height:1.6}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.dots{display:flex;gap:6px;align-items:center;justify-content:center;flex:1;flex-wrap:wrap}
+.dot{
+  width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;
+  transition:width .2s, background .2s;
+}
+.dot[aria-current="true"]{width:22px;border-radius:99px;background:var(--brand)}
+.navbtn{
+  width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink-soft);font-size:16px;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;
+}
+.navbtn:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.navbtn:disabled{opacity:.35;cursor:default}
+
+/* ---------- quiz / myth ---------- */
+.quizgrid{display:grid;gap:16px}
+.qcard{padding:clamp(18px,4.4vw,26px)}
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.qmeta .qno{font-size:12.5px;font-weight:800;color:var(--ink-faint);letter-spacing:.06em}
+.qtext{font-size:clamp(17px,4.3vw,21px);font-weight:800;line-height:1.45;letter-spacing:-.025em;margin:0 0 6px}
+.qwho{font-size:12.5px;color:var(--ink-faint);margin:0 0 16px}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ox button{
+  border-radius:18px;border:2px solid var(--line);background:var(--card);cursor:pointer;
+  padding:18px 10px;font-size:clamp(24px,7vw,34px);font-weight:800;color:var(--ink-soft);
+  transition:transform .12s, border-color .2s, background .2s, color .2s;
+}
+.ox button span{display:block;font-size:12.5px;font-weight:700;margin-top:4px;color:var(--ink-faint)}
+.ox button:hover:not(:disabled){transform:translateY(-2px);border-color:var(--brand);color:var(--brand)}
+.ox button:disabled{cursor:default}
+.ox button.pick-o{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.ox button.pick-x{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.ox button.dim{opacity:.4}
+.verdict{
+  margin-top:16px;border-radius:16px;padding:14px 16px;font-size:14.3px;line-height:1.65;
+  background:var(--line-soft);border-left:5px solid var(--line);animation:fade .3s ease both;
+}
+.verdict.good{background:var(--green-soft);border-left-color:var(--green)}
+.verdict.bad{background:var(--danger-soft);border-left-color:var(--danger)}
+.verdict .vh{font-weight:800;font-size:15px;display:block;margin-bottom:5px}
+.verdict.good .vh{color:var(--green)}
+.verdict.bad .vh{color:var(--danger)}
+.verdict .why{color:var(--ink);margin:6px 0 0}
+.verdict .src{display:block;margin-top:8px;font-size:11.8px;color:var(--ink-faint)}
+.scorebox{text-align:center;padding:clamp(22px,5vw,34px)}
+.scorebox .big{font-size:clamp(44px,12vw,64px);font-weight:900;letter-spacing:-.04em;color:var(--brand);line-height:1}
+.scorebox .big small{font-size:.38em;color:var(--ink-faint);font-weight:800}
+.scorebox h3{margin:8px 0 6px;font-size:clamp(18px,4.6vw,22px)}
+.scorebox p{margin:0;color:var(--ink-soft);font-size:14.5px}
+.promise{margin:20px 0 0;display:grid;gap:9px;text-align:left}
+.promise .prow{
+  display:flex;gap:11px;align-items:flex-start;background:var(--line-soft);border-radius:14px;padding:12px 14px;
+  font-size:14.2px;font-weight:600;line-height:1.5;
+}
+.promise .prow .pn{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px;
+}
+
+/* ---------- game ---------- */
+.modebar{
+  display:flex;gap:8px;padding:6px;border-radius:16px;background:var(--line-soft);margin-bottom:16px;
+}
+.modebar button{
+  flex:1;border:0;background:transparent;color:var(--ink-soft);font-weight:800;font-size:13.6px;
+  padding:11px 8px;border-radius:12px;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.25;
+}
+.modebar button[aria-pressed="true"]{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.gamewrap{position:relative}
+.gcard{padding:clamp(18px,4.4vw,28px)}
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.gmeta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.scene-tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;
+  background:var(--line-soft);color:var(--ink-soft);border-radius:999px;padding:4px 11px;
+}
+.age-tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:4px 11px}
+.gwhere{font-size:clamp(15px,3.9vw,18px);font-weight:800;line-height:1.5;margin:0 0 4px;letter-spacing:-.02em}
+.gq{font-size:14.3px;color:var(--ink-soft);margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{
+  text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:15px;
+  padding:14px 16px;font-size:14.3px;font-weight:600;line-height:1.5;cursor:pointer;color:var(--ink);
+  display:flex;gap:11px;align-items:flex-start;
+  transition:transform .12s, border-color .2s, background .2s, box-shadow .2s;
+}
+.opt .mark{
+  flex:0 0 auto;width:23px;height:23px;border-radius:50%;background:var(--line-soft);color:var(--ink-faint);
+  display:grid;place-items:center;font-size:12px;font-weight:800;margin-top:1px;
+}
+.opt:hover:not(:disabled){transform:translateY(-1px);border-color:var(--brand);box-shadow:var(--shadow)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--green);background:var(--green-soft)}
+.opt.correct .mark{background:var(--green);color:#fff}
+.opt.wrong{border-color:var(--danger);background:var(--danger-soft)}
+.opt.wrong .mark{background:var(--danger);color:#fff}
+.opt.chosen{box-shadow:0 0 0 2px var(--brand) inset}
+.fb{margin-top:16px;border-radius:16px;padding:16px;background:var(--line-soft);border-left:5px solid var(--line);animation:fade .28s ease both}
+.fb.good{background:var(--green-soft);border-left-color:var(--green)}
+.fb.bad{background:var(--danger-soft);border-left-color:var(--danger)}
+.fb .fhead{font-weight:900;font-size:16px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fb.good .fhead{color:var(--green)}
+.fb.bad .fhead{color:var(--danger)}
+.fb .frow{display:flex;gap:10px;margin:8px 0;font-size:13.9px;line-height:1.6}
+.fb .frow .lb{
+  flex:0 0 auto;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;height:fit-content;margin-top:2px;
+  background:var(--card);color:var(--ink-soft);white-space:nowrap;
+}
+.fb .frow .tx{color:var(--ink)}
+.gfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.timer{display:none;align-items:center;gap:10px;margin-bottom:14px}
+body.timeattack .timer{display:flex}
+.timer .digits{
+  font-family:var(--mono);font-size:clamp(20px,5.4vw,26px);font-weight:800;color:var(--amber);
+  min-width:74px;letter-spacing:-.02em;
+}
+.timer .track{flex:1;height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.timer .fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--amber),var(--brand));transition:width .1s linear}
+.timer.low .digits{color:var(--danger)}
+.timer.low .fill{background:linear-gradient(90deg,var(--brand),var(--danger))}
+.nightbadge{display:none;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--amber);background:var(--amber-soft);padding:5px 12px;border-radius:999px}
+body.timeattack .nightbadge{display:inline-flex}
+.flash{
+  position:absolute;inset:0;border-radius:var(--r);display:grid;place-items:center;text-align:center;
+  padding:24px;background:rgba(20,12,8,.82);color:#fff;z-index:5;animation:fade .16s ease both;
+}
+.flash[hidden]{display:none!important}
+.flash .fico{font-size:clamp(46px,13vw,66px);line-height:1}
+.flash .fmsg{font-weight:900;font-size:clamp(19px,5vw,24px);margin-top:6px}
+.flash .fsub{font-size:13.5px;opacity:.9;margin-top:8px;max-width:34ch;line-height:1.5}
+.flash.good{background:rgba(24,64,50,.9)}
+.flash.bad{background:rgba(96,26,20,.9)}
+.review{margin-top:8px;display:grid;gap:10px}
+.rev{border:1px solid var(--line);border-radius:15px;padding:13px 15px;background:var(--card)}
+.rev .rt{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;margin-bottom:6px;flex-wrap:wrap}
+.rev .rq{font-size:13.2px;color:var(--ink-soft);margin:0 0 8px}
+.rev .rline{display:flex;gap:8px;font-size:13.2px;margin:4px 0;line-height:1.55}
+.rev .rline .lb{flex:0 0 auto;font-weight:800;color:var(--ink-faint);font-size:11.5px;padding-top:2px;min-width:52px}
+.rev details{margin-top:8px}
+.rev summary{cursor:pointer;font-size:12.8px;font-weight:800;color:var(--brand)}
+.rev .rwhy{font-size:13.2px;color:var(--ink);margin:8px 0 0;line-height:1.6}
+.ok-ic{color:var(--green)}
+.no-ic{color:var(--danger)}
+.result-hero{text-align:center;padding:clamp(20px,5vw,32px)}
+.result-hero .big{font-size:clamp(40px,11vw,58px);font-weight:900;color:var(--brand);line-height:1;letter-spacing:-.04em}
+.result-hero .big small{font-size:.36em;color:var(--ink-faint)}
+.result-hero h3{margin:10px 0 6px;font-size:clamp(18px,4.6vw,23px);letter-spacing:-.03em}
+.result-hero p{margin:0;color:var(--ink-soft);font-size:14.3px}
+.result-hero .grade{
+  display:inline-block;margin-top:12px;font-size:13px;font-weight:800;padding:5px 13px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-deep);
+}
+
+/* ---------- judge ---------- */
+.formcard{padding:clamp(18px,4.4vw,26px)}
+.field{margin-bottom:16px}
+.field > label,.flabel{display:block;font-weight:800;font-size:14px;margin-bottom:7px;letter-spacing:-.01em}
+.field .help{font-size:12.3px;color:var(--ink-faint);margin-top:6px;line-height:1.5}
+.inputrow{display:flex;gap:10px;flex-wrap:wrap}
+.inputrow > *{flex:1 1 140px}
+input[type=text],input[type=number],input[type=datetime-local],input[type=time],select,textarea{
+  width:100%;font-family:inherit;font-size:15px;color:var(--ink);background:var(--card);
+  border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;line-height:1.35;
+  transition:border-color .2s, box-shadow .2s;appearance:none;
+}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--ink-faint) 50%),linear-gradient(135deg,var(--ink-faint) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+textarea{min-height:76px;resize:vertical}
+.checks{display:grid;gap:8px}
+.check{
+  display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:13px;
+  padding:11px 13px;cursor:pointer;font-size:13.9px;line-height:1.45;background:var(--card);
+  transition:border-color .2s, background .2s;
+}
+.check:hover{border-color:var(--brand)}
+.check input{margin:2px 0 0;width:18px;height:18px;accent-color:var(--brand);flex:0 0 auto}
+.check:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.check.warn:has(input:checked){border-color:var(--danger);background:var(--danger-soft)}
+.check .ct{font-weight:600}
+.check .cs{display:block;font-size:11.8px;color:var(--ink-faint);font-weight:500;margin-top:2px}
+.judgebtn{width:100%;padding:15px;font-size:16px;border-radius:15px;margin-top:4px}
+.result{border-radius:var(--r);padding:clamp(18px,4.4vw,26px);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);animation:fade .3s ease both}
+.result.emergency{border-color:rgba(192,57,43,.35);background:linear-gradient(180deg,var(--danger-soft),var(--card) 42%)}
+.result.today{border-color:rgba(47,107,143,.3);background:linear-gradient(180deg,var(--blue-soft),var(--card) 42%)}
+.result.watch{border-color:rgba(47,93,78,.28);background:linear-gradient(180deg,var(--green-soft),var(--card) 42%)}
+.result.normal{border-color:var(--line);background:linear-gradient(180deg,var(--line-soft),var(--card) 42%)}
+.result .level{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:900;letter-spacing:.04em;padding:5px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.result.emergency .level{color:var(--danger);border-color:rgba(192,57,43,.3)}
+.result.today .level{color:var(--blue);border-color:rgba(47,107,143,.28)}
+.result.watch .level{color:var(--green);border-color:rgba(47,93,78,.25)}
+.result h3{margin:12px 0 6px;font-size:clamp(19px,4.8vw,25px);letter-spacing:-.03em;line-height:1.32}
+.result .rsum{font-size:14.4px;color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
+.result ul.reasons{margin:0 0 14px;padding:0;list-style:none}
+.result ul.reasons li{position:relative;padding-left:20px;margin:7px 0;font-size:13.9px;line-height:1.55}
+.result ul.reasons li::before{content:'•';position:absolute;left:5px;color:var(--brand);font-weight:900}
+.actbox{border-radius:15px;padding:14px 16px;background:var(--line-soft);margin-bottom:14px}
+.actbox .ah{font-weight:800;font-size:13.5px;margin-bottom:6px;color:var(--ink)}
+.actbox ul{margin:0;padding-left:19px;font-size:13.7px;line-height:1.6}
+.actbox ul li{margin:4px 0}
+.linkrow{display:flex;gap:9px;flex-wrap:wrap}
+.linkrow .btn{flex:1 1 190px}
+.guide{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px}
+.guide .gh{font-size:12.8px;font-weight:800;color:var(--ink-faint);margin-bottom:9px;letter-spacing:.02em}
+.guide table{width:100%;border-collapse:collapse;font-size:12.8px}
+.guide th,.guide td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.5}
+.guide th{font-weight:800;color:var(--ink-soft);width:34%;font-size:12.4px}
+.guide td{color:var(--ink-soft)}
+
+/* ---------- record ---------- */
+.recgrid{display:grid;gap:16px}
+.sec-title{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;margin:0 0 14px;letter-spacing:-.01em}
+.sec-title .sn{width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12.5px;font-weight:900;flex:0 0 auto}
+.warnbox{
+  display:none;border-radius:14px;padding:12px 15px;background:var(--danger-soft);
+  border-left:5px solid var(--danger);font-size:13.8px;font-weight:700;line-height:1.55;color:var(--danger);margin-bottom:14px;
+}
+.warnbox.show{display:block;animation:fade .25s ease both}
+.outwrap{display:none}
+.outwrap.show{display:block;animation:fade .3s ease both}
+.recout{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(18px,4.4vw,28px);
+  box-shadow:var(--shadow);
+}
+.recout .ro-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px;flex-wrap:wrap}
+.recout .ro-title{font-size:clamp(17px,4.4vw,21px);font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.recout .ro-sub{font-size:12.2px;color:var(--ink-faint);margin-top:3px}
+.recout .ro-date{font-size:12.2px;color:var(--ink-soft);text-align:right;line-height:1.5}
+.rorow{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.rorow:last-of-type{border-bottom:0}
+.rorow .rk{font-size:12.6px;font-weight:800;color:var(--ink-faint);padding-top:2px}
+.rorow .rv{font-size:14px;font-weight:600;line-height:1.55;word-break:keep-all}
+.rorow .rv .unit{font-size:12px;color:var(--ink-faint);font-weight:600;margin-left:3px}
+.ro-alert{
+  margin:14px 0 0;border-radius:12px;padding:11px 14px;background:var(--danger);color:#fff;
+  font-weight:800;font-size:13.6px;line-height:1.5;
+}
+.ro-foot{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.8px;color:var(--ink-faint);line-height:1.6}
+.recactions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.recactions .btn{flex:1 1 150px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:13.6px;font-weight:800;
+  z-index:60;transition:opacity .25s, transform .25s;max-width:88vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- footer ---------- */
+.site-foot{margin:34px auto 0;max-width:880px;text-align:center;font-size:11.8px;color:var(--ink-faint);line-height:1.75;padding:0 18px}
+.site-foot b{color:var(--ink-soft)}
+
+/* ---------- print ---------- */
+@media print{
+  @page{margin:14mm}
+  body{background:#fff!important;color:#000!important;font-size:12pt}
+  .hero,.tabbar,.panel-head,.site-foot,.recactions,.next-row,.warnbox,.no-print,.toast{display:none!important}
+  .wrap{padding:0;max-width:none}
+  .panel{display:none!important}
+  .panel.is-active{display:block!important}
+  .panel.is-active .recgrid > .card{display:none!important}
+  .outwrap{display:block!important}
+  .recout{box-shadow:none;border:1.4px solid #333;border-radius:6px;padding:10mm}
+  .recout .ro-head{border-bottom:2px solid #000}
+  .ro-alert{background:#fff!important;color:#000!important;border:2px solid #000;font-weight:900}
+  .rorow{border-bottom:1px solid #bbb}
+  .rorow .rk{color:#444}
+  .ro-foot{color:#444}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media(max-width:600px){
+  .panel-head{flex-direction:column;align-items:flex-start;gap:4px}
+  .panel-head .hint{text-align:left}
+}
+@media(max-width:520px){
+  .tab{font-size:12.8px;padding:8px 12px}
+  .cslide{min-height:auto}
+  .rorow{grid-template-columns:88px 1fr;gap:8px}
+  .result-hero .big{font-size:46px}
+  .linkrow .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="kicker">부모교육 · 만 0~36개월</span>
+    <h1>우리 아이 열 지킴이 <span style="font-size:.6em;color:var(--ink-faint);font-weight:800">v2</span></h1>
+    <p class="sub">월령별 발열 대처 · 집에서 돌보기 · 병원 찾기<br><b>5단계로 몸에 익히는 실전 연습</b></p>
+  </header>
+
+  <nav class="tabbar" role="tablist" aria-label="부모교육 단계">
+    <button class="tab" role="tab" id="tab-myth" data-tab="myth" aria-selected="true" aria-controls="panel-myth">
+      <span class="num">1</span><span class="done">✓</span>❌⭕ 오해 깨기
+    </button>
+    <button class="tab" role="tab" id="tab-cards" data-tab="cards" aria-selected="false" aria-controls="panel-cards">
+      <span class="num">2</span><span class="done">✓</span>📖 카드뉴스
+    </button>
+    <button class="tab" role="tab" id="tab-game" data-tab="game" aria-selected="false" aria-controls="panel-game">
+      <span class="num">3</span><span class="done">✓</span>🎮 연습 게임
+    </button>
+    <button class="tab" role="tab" id="tab-judge" data-tab="judge" aria-selected="false" aria-controls="panel-judge">
+      <span class="num">4</span><span class="done">✓</span>🚦 판단 도우미
+    </button>
+    <button class="tab" role="tab" id="tab-record" data-tab="record" aria-selected="false" aria-controls="panel-record">
+      <span class="num">5</span><span class="done">✓</span>📋 열 기록표
+    </button>
+  </nav>
+
+  <!-- ============ 1. 오해 깨기 ============ -->
+  <section class="panel is-active" id="panel-myth" role="tabpanel" aria-labelledby="tab-myth">
+    <div class="panel-head">
+      <h2>❌⭕ 집에서 부딪히는 오해 깨기</h2>
+      <div class="hint">도입 5분<br>가족이 함께 풀어 보세요</div>
+    </div>
+    <p class="note" style="margin:0 0 14px">
+      엄마·아빠·조부모가 아이 열 앞에서 자주 부딪히는 말들, 사실일까요?
+      <b>6문항</b>을 OX로 풀고 근거를 확인해 보세요. (앞의 4문항이 집에서 가장 흔한 속설이에요.)
+    </p>
+
+    <div id="mythStage" class="quizgrid"></div>
+
+    <div class="next-row">
+      <button class="btn ghost" id="mythRestart" type="button" hidden>↺ 처음부터 다시</button>
+      <button class="btn primary" id="mythNext" type="button" hidden>다음 단계로 → 📖 카드뉴스</button>
+    </div>
+  </section>
+
+  <!-- ============ 2. 카드뉴스 ============ -->
+  <section class="panel" id="panel-cards" role="tabpanel" aria-labelledby="tab-cards">
+    <div class="panel-head">
+      <h2>📖 카드뉴스 8장</h2>
+      <div class="hint">옆으로 넘겨 보세요<br>마지막 장에 출처</div>
+    </div>
+
+    <div class="cnews" id="cnews">
+      <!-- 1 -->
+      <article class="cslide is-active" data-slide="0">
+        <div class="c-no"><b>1</b> / 8</div>
+        <h3>밤에 아이가 열나요!<br>당황하지 마세요</h3>
+        <p class="lead">체온 숫자보다<br><mark>아이의 모습</mark>을 먼저 보세요.</p>
+        <p class="body">이 카드는 만 0~36개월 아이를 돌보는 보호자를 위한 월령별 발열 대처 안내예요.</p>
+        <div class="emoji-row"><span>🌙</span><span>👶</span><span>🌡️</span></div>
+      </article>
+      <!-- 2 -->
+      <article class="cslide" data-slide="1">
+        <div class="c-no"><b>2</b> / 8</div>
+        <h3>열, 어디서 재느냐에 따라<br>기준이 달라요</h3>
+        <table class="temp">
+          <tbody>
+            <tr><th scope="row">항문(직장)</th><td>38.0℃ 이상</td></tr>
+            <tr><th scope="row">귀(고막)·입(구강)</th><td>37.8℃ 이상</td></tr>
+            <tr><th scope="row">겨드랑이</th><td>37.2℃ 이상</td></tr>
+          </tbody>
+        </table>
+        <ul class="bullets">
+          <li>잰 부위와 시각을 함께 적어 두세요.</li>
+          <li>이마 체온계 하나만으로 판단하지 마세요.</li>
+          <li>생후 6개월 미만은 귀 체온계 오차가 클 수 있어요.</li>
+        </ul>
+        <div class="emoji-row"><span>🌡️</span><span>👂</span><span>🦷</span></div>
+      </article>
+      <!-- 3 -->
+      <article class="cslide" data-slide="2">
+        <div class="c-no"><b>3</b> / 8</div>
+        <h3>월령별로 기준이 달라요</h3>
+        <div class="ageblocks">
+          <div class="ageblock danger">
+            <div class="ab-t">생후 3개월 미만 <span class="pill">응급</span></div>
+            <p>38℃ 이상이면 아이가 괜찮아 보여도 바로 응급실. 해열제보다 <b>진료가 먼저</b>예요.</p>
+          </div>
+          <div class="ageblock caution">
+            <div class="ab-t">생후 3~5개월 <span class="pill">주의</span></div>
+            <p>39℃ 이상이면 진료를 받으세요. 38℃대는 잘 먹고 반응이 괜찮은지 지켜봐요.</p>
+          </div>
+          <div class="ageblock ok">
+            <div class="ab-t">생후 6개월 이후 <span class="pill">상태 중심</span></div>
+            <p>숫자보다 아이 상태로 판단해요. 39℃여도 잘 놀면 집에서 돌볼 수 있고, 38℃여도 처지면 진료가 필요해요.</p>
+          </div>
+        </div>
+        <div class="emoji-row"><span>👶</span><span>🧒</span><span>👦</span></div>
+      </article>
+      <!-- 4 -->
+      <article class="cslide" data-slide="3">
+        <div class="c-no"><b>4</b> / 8</div>
+        <h3>🚨 체온과 상관없이<br><span class="accent">바로 119·응급실</span></h3>
+        <ul class="redlist">
+          <li>잘 깨지 않거나 축 늘어져요</li>
+          <li>끙끙거리며 숨쉬거나 숨이 매우 빨라요</li>
+          <li>입술·손톱이 푸르스름하거나 피부가 얼룩덜룩해요</li>
+          <li>눌러도 사라지지 않는 점 모양 발진이 있어요</li>
+          <li>경련이 5분 넘게 이어지거나 멈춘 뒤 의식이 잘 돌아오지 않아요</li>
+        </ul>
+        <div class="callbadge"><span class="big">☎️</span> 119</div>
+        <div class="emoji-row"><span>🚑</span></div>
+      </article>
+      <!-- 5 -->
+      <article class="cslide" data-slide="4">
+        <div class="c-no"><b>5</b> / 8</div>
+        <h3>🏠 집에서 돌볼 때</h3>
+        <ul class="bullets">
+          <li>얇은 옷 한 겹, 두꺼운 이불은 피해요</li>
+          <li>수분 보충: 모유·분유는 조금씩 자주. 생후 6개월 미만은 의료진 안내 없이 물을 따로 먹이지 않아요</li>
+          <li>해열제는 열을 0으로 만드는 약이 아니라 아이가 힘들 때 편하게 해 주는 약이에요. 잘 자는 아이를 깨워 먹일 필요는 없어요</li>
+          <li>미온수로 몸 닦기는 일반적으로 권하지 않아요. 특히 아이가 떨면 하지 마세요</li>
+        </ul>
+        <div class="emoji-row"><span>🛏️</span><span>🍼</span><span>💧</span></div>
+      </article>
+      <!-- 6 -->
+      <article class="cslide" data-slide="5">
+        <div class="c-no"><b>6</b> / 8</div>
+        <h3>💊 해열제 안전 수칙</h3>
+        <ul class="bullets">
+          <li>나이가 아니라 <b>체중 기준</b>으로, 제품 라벨의 체중별 용량표를 확인해요</li>
+          <li>라벨의 사용 가능 연령을 꼭 확인해요</li>
+          <li>한 번에 한 가지만 먹여요</li>
+          <li>병원 처방 감기약에 해열 성분이 들어 있는지 확인해요</li>
+          <li>이부프로펜과 덱시부프로펜은 같은 계열이라 번갈아 먹이지 않아요</li>
+          <li>다른 계열을 번갈아 먹이는 교차복용은 의사·약사와 상담한 뒤에</li>
+        </ul>
+        <p class="note" style="margin-top:12px">※ 용량은 이 카드에 적지 않았어요. 반드시 라벨과 약사 안내를 따르세요.</p>
+        <div class="emoji-row"><span>💊</span><span>🥄</span></div>
+      </article>
+      <!-- 7 -->
+      <article class="cslide" data-slide="6">
+        <div class="c-no"><b>7</b> / 8</div>
+        <h3>🏥 어디로 가야 할까?</h3>
+        <div class="places">
+          <div class="place emerg">
+            <div class="pt">🚑 119 · 응급실</div>
+            <p>4번 카드의 위험 신호, 생후 3개월 미만 발열</p>
+          </div>
+          <div class="place moon">
+            <div class="pt">🌙 달빛어린이병원</div>
+            <p>평일 밤·휴일에 소아 경증 환자를 외래로 진료하는 곳. 응급의료포털 E-Gen에서 가까운 곳을 찾을 수 있어요</p>
+          </div>
+          <div class="place clinic">
+            <div class="pt">🏥 동네 소아청소년과</div>
+            <p>열이 이틀 넘게 계속되거나, 잘 못 먹고 소변이 줄 때 낮 시간 진료</p>
+          </div>
+        </div>
+        <p class="body" style="margin-top:14px">갈 때는 <b>열 기록표</b>(처음 열난 시각, 최고 체온, 잰 부위, 먹인 해열제와 시각, 먹은 양·소변)를 챙겨요.</p>
+        <div class="emoji-row"><span>🏥</span><span>🌙</span><span>📋</span></div>
+      </article>
+      <!-- 8 -->
+      <article class="cslide" data-slide="7">
+        <div class="c-no"><b>8</b> / 8</div>
+        <h3>📚 근거자료 · 제작 정보</h3>
+        <ol class="srcs">
+          <li>질병관리청 국가건강정보포털, 「소아 발열」 <span style="color:var(--brand)">(조원 확인 필요)</span></li>
+          <li>식품의약품안전처, 「아이들을 위한 해열소염진통제, 안전하게 사용하세요」 (정책브리핑 korea.kr)</li>
+          <li>강남구청 카드뉴스, 「어린이 해열제 언제 먹여야 할까요?」</li>
+          <li>보건복지부, 「소아 야간·휴일진료기관(달빛어린이병원) 운영지침」</li>
+          <li>UK NHS, 「Fever in children」 <span style="color:var(--brand)">(조원 확인 필요)</span></li>
+          <li>아동간호학 교과서 <span style="color:var(--brand)">(쪽수 기입)</span></li>
+        </ol>
+        <div class="prodinfo">
+          제작: 아동간호학1 ○조 · 생성형 AI(Claude)를 구성·코드 작성에 활용, 건강정보는 조원이 근거자료와 대조·수정 · 그림은 이모지 사용, 실제 인물 아님
+        </div>
+      </article>
+    </div>
+
+    <div class="cbar">
+      <button class="navbtn" id="cPrev" type="button" aria-label="이전 카드">◀</button>
+      <div class="dots" id="cDots" role="tablist" aria-label="카드 선택"></div>
+      <button class="navbtn" id="cNext" type="button" aria-label="다음 카드">▶</button>
+    </div>
+    <p style="text-align:center;font-size:12px;color:var(--ink-faint);margin:10px 0 0">옆으로 넘겨 보세요 · 마지막 장에 출처가 있어요</p>
+
+    <div class="next-row">
+      <button class="btn primary" type="button" data-goto="game">다음 단계로 → 🎮 연습 게임</button>
+    </div>
+  </section>
+
+  <!-- ============ 3. 연습 게임 ============ -->
+  <section class="panel" id="panel-game" role="tabpanel" aria-labelledby="tab-game">
+    <div class="panel-head">
+      <h2>🎮 연습 게임</h2>
+      <div class="hint">상황 6개<br>실전처럼 골라 보세요</div>
+    </div>
+
+    <div class="modebar" role="group" aria-label="연습 모드 선택">
+      <button type="button" id="modePractice" data-mode="practice" aria-pressed="true">🌤️ 일반 연습 모드</button>
+      <button type="button" id="modeAttack" data-mode="attack" aria-pressed="false">🌙 밤 11시 30초 타임어택</button>
+    </div>
+
+    <div class="gamewrap" id="gameWrap">
+      <div class="timer" id="ttTimer" aria-hidden="true">
+        <span class="nightbadge">🌙 밤 11시</span>
+        <span class="digits" id="ttDigits">30.0</span>
+        <div class="track"><div class="fill" id="ttFill"></div></div>
+      </div>
+      <div class="card gcard" id="gameCard"></div>
+      <div id="gameResult" style="margin-top:16px"></div>
+      <div class="flash" id="flash" hidden></div>
+    </div>
+
+    <div class="next-row">
+      <button class="btn ghost" type="button" id="gameReset">↺ 다시 하기</button>
+      <button class="btn primary" type="button" data-goto="judge">다음 단계로 → 🚦 판단 도우미</button>
+    </div>
+  </section>
+
+  <!-- ============ 4. 판단 도우미 ============ -->
+  <section class="panel" id="panel-judge" role="tabpanel" aria-labelledby="tab-judge">
+    <div class="panel-head">
+      <h2>🚦 판단 도우미</h2>
+      <div class="hint">월령·체온·부위·상태<br>4가지만 고르면 끝</div>
+    </div>
+
+    <div class="card formcard">
+      <div class="field">
+        <label for="jAge">① 아이 월령</label>
+        <select id="jAge">
+          <option value="">선택하세요</option>
+          <option value="0">생후 3개월 미만 (0~2개월)</option>
+          <option value="3">생후 3~5개월</option>
+          <option value="6">생후 6개월 ~ 36개월</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="jTemp">② 체온과 잰 부위</label>
+        <div class="inputrow">
+          <input type="number" id="jTemp" inputmode="decimal" step="0.1" min="34" max="43" placeholder="예: 38.2">
+          <select id="jSite" aria-label="잰 부위">
+            <option value="rectal">항문(직장)</option>
+            <option value="ear" selected>귀(고막)</option>
+            <option value="oral">입(구강)</option>
+            <option value="axil">겨드랑이</option>
+          </select>
+        </div>
+        <div class="help">발열 기준 · 항문 38.0℃ / 귀·입 37.8℃ / 겨드랑이 37.2℃ 이상</div>
+      </div>
+
+      <div class="field">
+        <label for="jDays">③ 열이 난 지</label>
+        <select id="jDays">
+          <option value="0">오늘 처음</option>
+          <option value="1">1일째</option>
+          <option value="2">2일(48시간) 이상</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="flabel" id="jFlagLabel">④ 지금 보이는 모습 (해당하는 것 모두)</div>
+        <div class="checks" role="group" aria-labelledby="jFlagLabel">
+          <label class="check warn"><input type="checkbox" name="jFlag" value="lethargy"><span class="ct">잘 깨지 않거나 축 늘어져 있어요</span></label>
+          <label class="check warn"><input type="checkbox" name="jFlag" value="breath"><span class="ct">끙끙거리며 숨쉬거나 숨이 매우 빨라요</span></label>
+          <label class="check warn"><input type="checkbox" name="jFlag" value="color"><span class="ct">입술·손톱이 푸르스름하거나 피부가 얼룩덜룩해요</span></label>
+          <label class="check warn"><input type="checkbox" name="jFlag" value="rash"><span class="ct">눌러도 사라지지 않는 점 모양 발진이 있어요</span></label>
+          <label class="check warn"><input type="checkbox" name="jFlag" value="seizure"><span class="ct">경련을 했어요</span></label>
+          <label class="check"><input type="checkbox" name="jFlag" value="urine"><span class="ct">6시간 넘게 소변(기저귀)이 젖지 않아요</span></label>
+          <label class="check"><input type="checkbox" name="jFlag" value="poor"><span class="ct">평소보다 잘 먹지 않고 잘 놀지 않아요</span></label>
+          <label class="check"><input type="checkbox" name="jFlag" value="well"><span class="ct">잘 놀고, 잘 먹고, 소변도 잘 봐요</span></label>
+        </div>
+      </div>
+
+      <button class="btn primary judgebtn" type="button" id="jGo">🚦 어떻게 할지 보기</button>
+      <p class="note" style="margin-top:12px">이 도우미는 보호자 교육용이며 진단을 대신하지 않아요. 판단이 어렵거나 아이 상태가 걱정되면 결과와 관계없이 진료를 받거나 119에 전화하세요.</p>
+    </div>
+
+    <div id="jOut" style="margin-top:16px"></div>
+
+    <div class="next-row">
+      <button class="btn primary" type="button" data-goto="record">다음 단계로 → 📋 열 기록표</button>
+    </div>
+  </section>
+
+  <!-- ============ 5. 열 기록표 ============ -->
+  <section class="panel" id="panel-record" role="tabpanel" aria-labelledby="tab-record">
+    <div class="panel-head">
+      <h2>📋 1분 열 기록표</h2>
+      <div class="hint">소아과에 그대로<br>보여 줄 수 있어요</div>
+    </div>
+
+    <div class="warnbox" id="recAgeWarn">
+      🚨 생후 3개월 미만이에요. 38℃ 이상이라면 기록보다 <b>진료가 먼저</b>예요. 지금 바로 응급실·달빛어린이병원으로 가세요.
+    </div>
+
+    <div class="card formcard no-print">
+      <h3 class="sec-title"><span class="sn">1</span>아이와 열</h3>
+      <div class="field">
+        <label for="recAge">아이 나이(개월)</label>
+        <input type="number" id="recAge" min="0" max="36" inputmode="numeric" placeholder="예: 14">
+        <div class="help">만 나이 개월 수 · 0~2는 생후 3개월 미만이에요</div>
+      </div>
+      <div class="field">
+        <label for="recStart">처음 열난 시각</label>
+        <div class="inputrow">
+          <input type="datetime-local" id="recStart">
+          <button class="btn small" type="button" id="recNow" style="flex:0 0 auto">지금</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="recTemp">최고 체온 · 잰 부위</label>
+        <div class="inputrow">
+          <input type="number" id="recTemp" step="0.1" min="34" max="43" inputmode="decimal" placeholder="예: 39.1">
+          <select id="recSite" aria-label="잰 부위">
+            <option value="rectal">항문(직장)</option>
+            <option value="ear" selected>귀(고막)</option>
+            <option value="oral">입(구강)</option>
+            <option value="axil">겨드랑이</option>
+          </select>
+        </div>
+      </div>
+
+      <h3 class="sec-title" style="margin-top:22px"><span class="sn">2</span>먹인 해열제</h3>
+      <div class="field">
+        <label for="med1Type">1차 해열제</label>
+        <div class="inputrow">
+          <select id="med1Type" aria-label="1차 해열제 종류">
+            <option value="">먹이지 않음</option>
+            <option value="아세트아미노펜">아세트아미노펜 (타이레놀 등)</option>
+            <option value="이부프로펜">이부프로펜 (부루펜 등)</option>
+            <option value="덱시부프로펜">덱시부프로펜</option>
+            <option value="기타">기타 / 이름 모름</option>
+          </select>
+          <input type="datetime-local" id="med1Time" aria-label="1차 해열제 시각">
+        </div>
+        <div class="help" style="margin-top:8px">
+          <input type="text" id="med1Dose" placeholder="먹인 양 (라벨에 적힌 대로, 예: 시럽 5mL)">
+        </div>
+      </div>
+      <div class="field">
+        <label for="med2Type">2차 해열제</label>
+        <div class="inputrow">
+          <select id="med2Type" aria-label="2차 해열제 종류">
+            <option value="">먹이지 않음</option>
+            <option value="아세트아미노펜">아세트아미노펜 (타이레놀 등)</option>
+            <option value="이부프로펜">이부프로펜 (부루펜 등)</option>
+            <option value="덱시부프로펜">덱시부프로펜</option>
+            <option value="기타">기타 / 이름 모름</option>
+          </select>
+          <input type="datetime-local" id="med2Time" aria-label="2차 해열제 시각">
+        </div>
+        <div class="help" style="margin-top:8px">
+          <input type="text" id="med2Dose" placeholder="먹인 양 (예: 시럽 4mL)">
+        </div>
+      </div>
+
+      <h3 class="sec-title" style="margin-top:22px"><span class="sn">3</span>먹은 양과 소변</h3>
+      <div class="field">
+        <label for="recFeed">수유·식사 상태</label>
+        <div class="inputrow">
+          <select id="recFeed">
+            <option value="평소와 같음">평소와 같음</option>
+            <option value="조금 줄었음">조금 줄었음</option>
+            <option value="절반 이하로 줄었음">절반 이하로 줄었음</option>
+            <option value="거의 먹지 못함">거의 먹지 못함</option>
+          </select>
+          <input type="time" id="recFeedLast" aria-label="마지막 수유 시각">
+        </div>
+      </div>
+      <div class="field">
+        <label for="recUrine">소변(기저귀) 상태</label>
+        <div class="inputrow">
+          <select id="recUrine">
+            <option value="평소와 비슷함">평소와 비슷함</option>
+            <option value="줄었음">줄었음</option>
+            <option value="6시간 이상 없음">6시간 이상 없음</option>
+          </select>
+          <input type="number" id="recUrineCount" min="0" max="30" inputmode="numeric" placeholder="오늘 횟수(선택)">
+        </div>
+      </div>
+
+      <h3 class="sec-title" style="margin-top:22px"><span class="sn">4</span>함께 보인 것</h3>
+      <div class="field">
+        <div class="flabel">동반 증상 (해당하는 것 모두)</div>
+        <div class="checks" style="grid-template-columns:1fr 1fr;display:grid">
+          <label class="check"><input type="checkbox" name="recSym" value="콧물"><span class="ct">콧물</span></label>
+          <label class="check"><input type="checkbox" name="recSym" value="기침"><span class="ct">기침</span></label>
+          <label class="check"><input type="checkbox" name="recSym" value="구토"><span class="ct">구토</span></label>
+          <label class="check"><input type="checkbox" name="recSym" value="설사"><span class="ct">설사</span></label>
+          <label class="check"><input type="checkbox" name="recSym" value="발진"><span class="ct">발진</span></label>
+          <label class="check"><input type="checkbox" name="recSym" value="귀를 만짐"><span class="ct">귀를 만짐</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="flabel">위험 신호 (하나라도 있으면 119·응급실)</div>
+        <div class="checks">
+          <label class="check warn"><input type="checkbox" name="recFlag" value="잘 깨지 않거나 축 늘어짐"><span class="ct">잘 깨지 않거나 축 늘어짐</span></label>
+          <label class="check warn"><input type="checkbox" name="recFlag" value="끙끙거리며 숨쉬거나 빠른 호흡"><span class="ct">끙끙거리며 숨쉬거나 빠른 호흡</span></label>
+          <label class="check warn"><input type="checkbox" name="recFlag" value="입술·손톱 푸르스름 또는 얼룩덜룩한 피부"><span class="ct">입술·손톱 푸르스름 또는 얼룩덜룩한 피부</span></label>
+          <label class="check warn"><input type="checkbox" name="recFlag" value="눌러도 사라지지 않는 점 모양 발진"><span class="ct">눌러도 사라지지 않는 점 모양 발진</span></label>
+          <label class="check warn"><input type="checkbox" name="recFlag" value="5분 이상 경련 또는 경련 후 의식 저하"><span class="ct">5분 이상 경련 또는 경련 후 의식 저하</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="recMemo">보호자 메모 (선택)</label>
+        <textarea id="recMemo" placeholder="예: 새벽 2시에 해열제 먹인 뒤 1시간 만에 38.4℃로 내려감. 낮보다 밤에 열이 오름."></textarea>
+      </div>
+
+      <button class="btn primary judgebtn" type="button" id="recBuild">📋 기록표 만들기</button>
+      <p class="note" style="margin-top:12px">입력한 내용은 이 화면 안에서만 쓰이고 <b>어디에도 저장·전송되지 않아요</b>. 필요하면 복사하거나 인쇄해 두세요.</p>
+    </div>
+
+    <div class="outwrap" id="recOutWrap">
+      <div class="recout" id="recOut">
+        <div class="ro-head">
+          <div>
+            <div class="ro-title">소아과 진료 전 · 열 기록표</div>
+            <div class="ro-sub">보호자가 직접 기록한 관찰 내용입니다</div>
+          </div>
+          <div class="ro-date" id="roDate"></div>
+        </div>
+        <div id="roRows"></div>
+        <div class="ro-alert" id="roAlert" hidden></div>
+        <div class="ro-foot">
+          우리 아이 열 지킴이 v2 · 아동간호학1 ○조 부모교육 자료 · 이 기록은 진단이 아니며, 아이 상태가 걱정되면 119 또는 응급실을 이용하세요.
+        </div>
+      </div>
+      <div class="recactions no-print">
+        <button class="btn primary" type="button" id="recCopy">📄 텍스트 복사</button>
+        <button class="btn" type="button" id="recPrint">🖨️ 인쇄하기</button>
+        <button class="btn ghost" type="button" id="recAgain">✏️ 다시 쓰기</button>
+      </div>
+    </div>
+
+    <div class="next-row">
+      <button class="btn ghost" type="button" data-goto="myth">↺ 처음(오해 깨기)으로</button>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <b>우리 아이 열 지킴이 v2</b> · 아동간호학1 ○조 조별과제 교육 콘텐츠<br>
+    등장 상황은 모두 가상 사례예요 · 개인정보를 저장하지 않아요 · 의료 진단을 대신하지 않습니다<br>
+    응급 상황은 <b>119</b>, 야간·휴일 소아 진료는 <b>응급의료포털 E-Gen(e-gen.or.kr)</b>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+
+/* ---------------- helpers ---------------- */
+var $ = function(sel, root){ return (root||document).querySelector(sel); };
+var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+var toastEl = $('#toast'), toastTimer = null;
+function toast(msg){
+  if(!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+}
+function esc(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+/* ---------------- tabs ---------------- */
+var tabs = $$('.tab');
+var panels = $$('.panel');
+function markDone(name){
+  var t = document.getElementById('tab-'+name);
+  if(t) t.classList.add('is-done');
+}
+function goto(name){
+  if(name !== 'game'){
+    if(clock && clock.running){ setMode('practice'); } else { stopClockIfRunning(); }
+  }
+  tabs.forEach(function(t){
+    var on = t.getAttribute('data-tab') === name;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.setAttribute('tabindex', on ? '0' : '-1');
+  });
+  panels.forEach(function(p){
+    p.classList.toggle('is-active', p.id === 'panel-' + name);
+  });
+  if(name !== 'game'){ document.body.classList.remove('night','timeattack'); }
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){ goto(t.getAttribute('data-tab')); });
+  t.addEventListener('keydown', function(e){
+    var i = tabs.indexOf(t);
+    if(e.key === 'ArrowRight'){ e.preventDefault(); tabs[(i+1)%tabs.length].focus(); tabs[(i+1)%tabs.length].click(); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); tabs[(i-1+tabs.length)%tabs.length].focus(); tabs[(i-1+tabs.length)%tabs.length].click(); }
+  });
+});
+$$('[data-goto]').forEach(function(b){
+  b.addEventListener('click', function(){ goto(b.getAttribute('data-goto')); });
+});
+
+/* ============================================================
+   1) 오해 깨기 (OX)
+   ============================================================ */
+var MYTHS = [
+  {
+    tag:'미온수', q:'열이 나면 미온수 물수건으로 닦아 주면 열이 빨리 떨어진다.',
+    answer:'X',
+    why:'미온수로 몸을 닦는 것은 일반적으로 권하지 않아요. 잠깐 체온이 내려간 듯 보여도 아이를 떨게 하고 불편하게 만들며, 열이 오르는 초기에는 오히려 체온을 올릴 수 있어요. 아이가 떨면 바로 멈춰야 해요.',
+    tip:'대신 이렇게: 얇은 옷 한 겹 · 수분 조금씩 자주 · 힘들어하면 해열제 한 가지.',
+    src:'질병관리청 「소아 발열」 · UK NHS 「Fever in children」'
+  },
+  {
+    tag:'해열제 기준', q:'37.5℃만 넘어도 바로 해열제를 먹여야 한다.',
+    answer:'X',
+    why:'열은 질병이 아니라 몸이 반응하는 방식이고, 해열제는 열을 0으로 만드는 약이 아니라 아이가 힘들 때 편하게 해 주는 약이에요. 부위별 발열 기준(직장 38.0℃ / 귀·구강 37.8℃ / 겨드랑이 37.2℃)도 함께 봐야 하고, 그보다 중요한 것은 아이가 잘 먹고 잘 노는지예요.',
+    tip:'37.5℃여도 잘 놀면 물을 주며 지켜보고, 아파서 보채거나 못 놀 때 해열제를 고려해요.',
+    src:'질병관리청 「소아 발열」 · 식품의약품안전처'
+  },
+  {
+    tag:'자는 아이', q:'열이 나면 자고 있는 아이도 깨워서 해열제를 먹여야 한다.',
+    answer:'X',
+    why:'잘 잔다는 것은 그만큼 편안하다는 신호예요. 억지로 깨워 먹이면 아이가 더 힘들어지고, 해열제는 아이가 아파서 못 자거나 보챌 때 고려하는 약이에요.',
+    tip:'자는 동안에는 얇게 덮어 주고, 깨어났을 때 수분과 상태를 확인해요.',
+    src:'질병관리청 「소아 발열」'
+  },
+  {
+    tag:'교차복용', q:'이부프로펜과 덱시부프로펜은 번갈아 먹이면 열이 더 잘 떨어진다.',
+    answer:'X',
+    why:'두 약은 같은 계열(비스테로이드성 소염진통제)이라 번갈아 먹이는 것은 사실상 두 가지를 겹쳐 먹이는 것과 비슷해요. 같은 계열 교차복용은 과량·부작용 위험 때문에 권하지 않아요.',
+    tip:'한 번에 한 가지 · 다음 복용은 라벨의 최소 간격 · 다른 계열 교차복용은 의사·약사와 상담 후에.',
+    src:'식품의약품안전처 「해열소염진통제 안전 사용」'
+  },
+  {
+    tag:'체온 기준', q:'체온은 잰 부위에 따라 발열 기준이 다르다.',
+    answer:'O',
+    why:'항문(직장) 38.0℃, 귀(고막)·입(구강) 37.8℃, 겨드랑이 37.2℃ 이상이 발열이에요. 그래서 "몇 도"만이 아니라 "어디서 쟀는지"를 함께 적어야 해요. 생후 6개월 미만은 귀 체온계 오차가 커서 겨드랑이·직장 체온이 더 믿을 만해요.',
+    tip:'기록할 때 부위와 시각을 같이 적으면 진료가 빨라져요.',
+    src:'아동간호학 교과서 · 질병관리청 「소아 발열」'
+  },
+  {
+    tag:'병원 갈 때', q:'병원에 갈 때 열난 시각·최고 체온·해열제 시각을 적어 가면 도움이 된다.',
+    answer:'O',
+    why:'의료진이 열의 흐름과 해열제 반응을 한 번에 파악할 수 있어 진료가 정확하고 빨라져요. 밤에 겪은 일은 기억이 흐려지기 쉬워서 기록이 특히 힘을 발휘해요.',
+    tip:'마지막 단계 「1분 열 기록표」에서 그대로 만들어 복사하거나 인쇄할 수 있어요.',
+    src:'아동간호학 교과서 · 보건복지부 달빛어린이병원 운영지침'
+  }
+];
+var mi = 0, mScore = 0, mAnswered = false;
+var mythStage = $('#mythStage');
+var mythRestart = $('#mythRestart'), mythNext = $('#mythNext');
+
+function renderMyth(){
+  if(mi >= MYTHS.length){ renderMythResult(); return; }
+  var m = MYTHS[mi];
+  mAnswered = false;
+  mythStage.innerHTML =
+    '<div class="card qcard">' +
+      '<div class="qmeta">' +
+        '<span class="qno">문항 ' + (mi+1) + ' / ' + MYTHS.length + '</span>' +
+        '<span class="tag">' + esc(m.tag) + '</span>' +
+      '</div>' +
+      '<p class="qtext">' + esc(m.q) + '</p>' +
+      '<p class="qwho">엄마 · 아빠 · 조부모, 우리 집에서는 어떻게 말하나요?</p>' +
+      '<div class="ox">' +
+        '<button type="button" data-ans="O" aria-label="그렇다">⭕<span>그렇다</span></button>' +
+        '<button type="button" data-ans="X" aria-label="아니다">❌<span>아니다</span></button>' +
+      '</div>' +
+      '<div id="mVerdict"></div>' +
+    '</div>';
+  $$('.ox button', mythStage).forEach(function(b){
+    b.addEventListener('click', function(){ answerMyth(b.getAttribute('data-ans')); });
+  });
+  mythRestart.hidden = true;
+  mythNext.hidden = true;
+}
+
+function answerMyth(ans){
+  if(mAnswered) return;
+  mAnswered = true;
+  var m = MYTHS[mi];
+  var right = (ans === m.answer);
+  if(right) mScore++;
+  $$('.ox button', mythStage).forEach(function(b){
+    var v = b.getAttribute('data-ans');
+    b.disabled = true;
+    if(v === m.answer) b.classList.add(v === 'O' ? 'pick-o' : 'pick-x');
+    else b.classList.add('dim');
+  });
+  var v = $('#mVerdict', mythStage);
+  v.innerHTML =
+    '<div class="verdict ' + (right ? 'good' : 'bad') + '">' +
+      '<span class="vh">' + (right ? '✅ 정답이에요!' : '❌ 여기서 많이 갈려요') + ' · ' +
+        (m.answer === 'O' ? '사실이에요 (⭕)' : '사실이 아니에요 (❌)') + '</span>' +
+      '<p class="why"><b>왜?</b> ' + esc(m.why) + '</p>' +
+      '<p class="why" style="color:var(--brand-deep)"><b>👉 ' + esc(m.tip) + '</b></p>' +
+      '<span class="src">근거: ' + esc(m.src) + '</span>' +
+      '<div style="margin-top:14px"><button class="btn primary small" type="button" id="mNextBtn">' +
+        (mi + 1 < MYTHS.length ? '다음 문항 →' : '결과 보기 →') + '</button></div>' +
+    '</div>';
+  $('#mNextBtn', mythStage).addEventListener('click', function(){
+    mi++;
+    renderMyth();
+  });
+}
+
+function renderMythResult(){
+  markDone('myth');
+  var n = MYTHS.length, pct = mScore / n;
+  var msg = pct === 1 ? '완벽해요! 우리 집 열 대처, 이제 자신 있어요.'
+          : pct >= .7 ? '좋아요. 틀린 문항의 근거만 한 번 더 보면 충분해요.'
+          : pct >= .4 ? '절반 넘게 맞혔어요. 근거 카드를 보고 한 번 더 풀어 보세요.'
+          : '괜찮아요, 속설이 참 많죠. 이제 하나씩 바꿔 가면 돼요.';
+  mythStage.innerHTML =
+    '<div class="card scorebox">' +
+      '<div class="big">' + mScore + '<small> / ' + n + '</small></div>' +
+      '<h3>오해 깨기 결과</h3>' +
+      '<p>' + esc(msg) + '</p>' +
+      '<div class="promise">' +
+        '<div class="prow"><span class="pn">1</span><span>온도계 눈금보다 <b>아이의 얼굴과 반응</b>을 먼저 봅니다.</span></div>' +
+        '<div class="prow"><span class="pn">2</span><span>해열제는 <b>한 번에 한 가지</b>, 체중 기준 라벨 용량으로.</span></div>' +
+        '<div class="prow"><span class="pn">3</span><span><b>자는 아이는 깨우지 않고</b>, 떨면 닦지 않습니다.</span></div>' +
+      '</div>' +
+      '<p class="note" style="margin-top:16px;text-align:left">👨‍👩‍👧 가족이 각자 풀고 점수를 비교해 보세요. 같은 질문에 답이 갈리는 지점이 우리 집에서 꼭 맞춰야 할 부분이에요.</p>' +
+    '</div>';
+  mythRestart.hidden = false;
+  mythNext.hidden = false;
+}
+mythRestart.addEventListener('click', function(){ mi = 0; mScore = 0; renderMyth(); });
+mythNext.addEventListener('click', function(){ goto('cards'); });
+renderMyth();
+
+/* ============================================================
+   2) 카드뉴스
+   ============================================================ */
+var slides = $$('.cslide');
+var dotsBox = $('#cDots');
+var ci = 0;
+slides.forEach(function(s, i){
+  var d = document.createElement('button');
+  d.type = 'button';
+  d.className = 'dot';
+  d.setAttribute('aria-label', (i+1) + '장 보기');
+  d.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+  d.addEventListener('click', function(){ showCard(i); });
+  dotsBox.appendChild(d);
+});
+function showCard(i){
+  ci = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach(function(s, k){ s.classList.toggle('is-active', k === ci); });
+  $$('.dot', dotsBox).forEach(function(d, k){ d.setAttribute('aria-current', k === ci ? 'true' : 'false'); });
+  $('#cPrev').disabled = ci === 0;
+  $('#cNext').disabled = ci === slides.length - 1;
+  if(ci === slides.length - 1) markDone('cards');
+}
+$('#cPrev').addEventListener('click', function(){ showCard(ci - 1); });
+$('#cNext').addEventListener('click', function(){ showCard(ci + 1); });
+showCard(0);
+document.addEventListener('keydown', function(e){
+  if(!$('#panel-cards').classList.contains('is-active')) return;
+  if(e.key === 'ArrowLeft') showCard(ci - 1);
+  if(e.key === 'ArrowRight') showCard(ci + 1);
+});
+var touchX = null;
+$('#cnews').addEventListener('touchstart', function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+$('#cnews').addEventListener('touchend', function(e){
+  if(touchX === null) return;
+  var dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 45) showCard(ci + (dx < 0 ? 1 : -1));
+  touchX = null;
+}, {passive:true});
+
+/* ============================================================
+   3) 연습 게임
+   ============================================================ */
+var SITES = {
+  rectal:{name:'항문(직장)', cut:38.0},
+  ear:{name:'귀(고막)', cut:37.8},
+  oral:{name:'입(구강)', cut:37.8},
+  axil:{name:'겨드랑이', cut:37.2}
+};
+var SITUATIONS = [
+  {
+    scene:'🌙 밤 11시', emoji:'👶', age:'2개월',
+    intro:'생후 2개월 아기. 밤 11시에 재 보니 항문 체온 38.2℃. 잘 먹고 잘 웃어요. 어떻게 할까요?',
+    options:[
+      {t:'해열제를 먹이고 아침까지 지켜본다', ok:false,
+       out:'새벽 2시, 아이가 축 처지고 수유를 거의 하지 못했어요.',
+       why:'생후 3개월 미만은 38℃ 이상이면 컨디션이 좋아도 응급실이 원칙이에요. 이 시기의 발열은 패혈증·요로감염 같은 심각한 감염의 신호일 수 있어, 해열제로 열을 내리는 것보다 진료가 먼저예요.'},
+      {t:'컨디션이 좋으니 내일 낮에 소아과에 간다', ok:false,
+       out:'아침까지 열이 39℃까지 올랐고, 수유량이 절반으로 줄었어요.',
+       why:'밤사이 상태는 빠르게 나빠질 수 있고, 3개월 미만 발열은 "내일 낮"을 기다릴 상황이 아니에요. 밤에도 소아 진료가 가능한 응급실·달빛어린이병원으로 바로 가야 해요.'},
+      {t:'바로 응급실에 간다', ok:true,
+       out:'응급실에서 검사 후 요로감염을 일찍 발견해 치료를 시작했어요.',
+       why:'3개월 미만 38℃ 이상은 해열제보다 진료가 먼저예요. 출발 전 E-Gen에서 가까운 응급실·달빛어린이병원의 운영 시간을 확인하고, 겨드랑이 체온도 함께 재서 알려 주세요.'}
+    ]
+  },
+  {
+    scene:'🌤️ 오후 3시', emoji:'🧒', age:'18개월',
+    intro:'18개월 아이. 귀 체온 39.1℃인데 장난감을 갖고 잘 놀고 물도 잘 마셔요.',
+    options:[
+      {t:'39도가 넘었으니 무조건 응급실에 간다', ok:false,
+       out:'응급실에서 네 시간을 기다리는 동안 아이는 결국 잠들어 버렸어요.',
+       why:'생후 6개월 이후에는 숫자보다 상태가 기준이에요. 잘 놀고 잘 마시면 집에서 돌볼 수 있어요. 다만 처지거나 숨이 빨라지면 그때는 바로 진료예요.'},
+      {t:'얇게 입히고, 수분을 주며 상태를 지켜본다. 힘들어하면 해열제를 고려한다', ok:true,
+       out:'아이는 새벽에 38.4℃까지 내려갔고, 아침에 평소처럼 잘 먹었어요.',
+       why:'39℃여도 잘 놀면 집에서 돌봄이 가능해요. 얇은 옷 한 겹, 물·모유·분유를 조금씩 자주, 힘들어할 때 해열제 한 가지. 39℃ 이상이 3일 넘게 이어지거나 잘 못 먹으면 진료를 받아요.'},
+      {t:'두꺼운 이불을 덮어 땀을 빼 준다', ok:false,
+       out:'아이가 땀을 흘리며 보챘고, 체온이 39.6℃까지 올랐어요.',
+       why:'땀을 빼는 것은 옛 방식이에요. 두꺼운 이불은 열이 빠져나가는 것을 막아 체온을 더 올리고, 열성경련 위험도 높여요.'}
+    ]
+  },
+  {
+    scene:'🌙 새벽 1시', emoji:'👦', age:'2살',
+    intro:'두 살 아이가 열이 나며 깨워도 잘 일어나지 않고 축 늘어져 있어요. 체온은 38.3℃예요.',
+    options:[
+      {t:'38도대니까 해열제를 먹이고 재운다', ok:false,
+       out:'해열제를 먹였지만 한 시간 뒤에도 반응이 둔하고 잘 깨지 않아요.',
+       why:'잘 깨지 않고 축 늘어지는 것은 체온과 상관없이 119·응급실 신호예요. 해열제를 먼저 먹이면 아이 상태를 판단하기도 더 어려워져요.'},
+      {t:'119에 전화하거나 바로 응급실에 간다', ok:true,
+       out:'119 안내로 응급실에 도착해 곧바로 진료를 받았어요.',
+       why:'위험 신호 다섯 가지 중 하나만 있어도 체온 숫자와 상관없이 즉시 응급실이에요. 이동 중에는 흔들지 말고 숨쉬는 모습과 경련 여부를 살펴 알려 주세요.'},
+      {t:'내일 아침까지 지켜본다', ok:false,
+       out:'새벽에 3분간 경련이 있었고, 보호자는 크게 놀랐어요.',
+       why:'의식이 떨어지는 아이를 밤새 지켜보는 것은 위험해요. 경련·호흡 이상은 분 단위로 상태가 바뀌어요.'}
+    ]
+  },
+  {
+    scene:'🛁 저녁 8시', emoji:'👶', age:'10개월',
+    intro:'10개월 아이에게 해열제를 먹이려고 해요. 가장 먼저 확인할 것은?',
+    options:[
+      {t:'아이 나이에 맞는 양을 대충 짐작한다', ok:false,
+       out:'열은 내려갔지만 네 시간 만에 다시 39℃, 다음 복용량을 몰라 당황했어요.',
+       why:'해열제는 나이가 아니라 체중 기준이에요. 제품 라벨의 체중별 용량표를 확인하고, 모르면 약사에게 물어요. (이 자료에는 용량을 적지 않았어요.)'},
+      {t:'제품 라벨에서 아이 체중에 맞는 용량과 사용 가능 연령을 확인한다', ok:true,
+       out:'체중 9kg에 맞는 용량을 라벨에서 확인해 먹였어요.',
+       why:'체중별 용량표 + 사용 가능 연령 확인, 처방 감기약에 해열 성분이 들어 있는지 확인, 한 번에 한 가지. 이부프로펜과 덱시부프로펜은 같은 계열이라 번갈아 먹이지 않아요.'},
+      {t:'빨리 내리도록 두 가지 해열제를 함께 먹인다', ok:false,
+       out:'두 약의 성분이 겹쳐 아이가 처지고 소변량이 줄었어요.',
+       why:'성분이 겹치면 과량이 돼요. 함께 먹이거나 번갈아 먹이는 교차복용은 의사·약사와 상담한 뒤에만 해요.'}
+    ]
+  },
+  {
+    scene:'🌃 토요일 밤 9시', emoji:'🏥', age:'14개월',
+    intro:'토요일 밤 9시. 14개월 아이가 열이 이틀째 계속되고 평소보다 잘 먹지 않아요. 위험 신호는 없어요.',
+    options:[
+      {t:'응급실 말고 진료할 곳이 없으니 월요일까지 기다린다', ok:false,
+       out:'일요일 밤, 아이가 39.5℃에 처지기 시작했어요.',
+       why:'평일 밤·휴일에는 달빛어린이병원이 소아 경증 환자를 외래로 봐요. 열이 이틀 넘게 이어지고 잘 못 먹으면 진료가 필요한 상태예요.'},
+      {t:'E-Gen에서 가까운 달빛어린이병원을 찾아 진료를 받는다', ok:true,
+       out:'달빛어린이병원에서 진료 후 탈수는 아니라는 안내를 받고 집으로 돌아왔어요.',
+       why:'달빛어린이병원은 평일 밤·휴일에 소아 경증 환자를 외래 진료해요. 출발 전에 E-Gen에서 운영 시간을 꼭 확인하세요.'},
+      {t:'해열제를 두 배로 먹여 본다', ok:false,
+       out:'라벨 용량을 넘겨 먹인 뒤 아이가 토했어요.',
+       why:'해열제는 라벨 용량을 넘기면 간·신장에 부담이 돼요. 열이 잘 안 내려간다고 양을 늘리지 마세요.'}
+    ]
+  },
+  {
+    scene:'📝 병원 가기 전', emoji:'👶', age:'6개월',
+    intro:'병원에 가기 전, 챙겨 가면 가장 도움이 되는 것은?',
+    options:[
+      {t:'열 기록표 (처음 열난 시각, 최고 체온, 잰 부위, 해열제와 시각, 먹은 양·소변)', ok:true,
+       out:'의료진이 30초 만에 상황을 파악하고 바로 검사를 결정했어요.',
+       why:'열의 흐름과 해열제 반응, 수유·소변은 진료에 꼭 필요한 정보예요. 마지막 단계에서 1분이면 만들 수 있어요.'},
+      {t:'인터넷 카페에서 본 비슷한 사례 캡처', ok:false,
+       out:'다른 아이 사례와 우리 아이가 달라 판단에 혼란이 왔어요.',
+       why:'사례는 참고일 뿐이에요. 의료진은 우리 아이의 숫자와 상태를 봐요.'},
+      {t:'아무것도 필요 없다', ok:false,
+       out:'진료실에서 "언제부터 열이 났나요?"라는 질문에 답하지 못했어요.',
+       why:'밤에 겪은 일은 기억이 흐려져요. 간단한 메모 하나가 진료 시간을 줄이고 정확도를 높여요.'}
+    ]
+  }
+];
+
+var mode = 'practice', gi = 0, picks = [], locked = false;
+var gameCard = $('#gameCard'), gameResult = $('#gameResult'), flashEl = $('#flash');
+var ttTimer = $('#ttTimer'), ttDigits = $('#ttDigits'), ttFill = $('#ttFill');
+var clock = {id:null, left:30000, running:false};
+
+function stopClockIfRunning(){
+  if(clock.id){ clearInterval(clock.id); clock.id = null; }
+  clock.running = false;
+  document.body.classList.remove('night','timeattack');
+}
+function setMode(next){
+  mode = next;
+  stopClockIfRunning();
+  gi = 0; picks = []; locked = false;
+  gameResult.innerHTML = '';
+  flashEl.hidden = true;
+  $('#modePractice').setAttribute('aria-pressed', mode === 'practice' ? 'true' : 'false');
+  $('#modeAttack').setAttribute('aria-pressed', mode === 'attack' ? 'true' : 'false');
+  if(mode === 'attack'){
+    document.body.classList.add('night','timeattack');
+    clock.left = 30000; clock.running = true;
+    paintClock();
+    clock.id = setInterval(tick, 100);
+  }
+  renderGame();
+}
+function tick(){
+  if(!clock.running) return;
+  clock.left -= 100;
+  if(clock.left <= 0){ clock.left = 0; paintClock(); finishAttack('time'); return; }
+  paintClock();
+}
+function paintClock(){
+  var s = clock.left / 1000;
+  ttDigits.textContent = s.toFixed(1);
+  ttFill.style.width = (clock.left / 300) + '%';
+  ttTimer.classList.toggle('low', s <= 10);
+}
+function renderGame(){
+  if(gi >= SITUATIONS.length){ renderGameResult('done'); return; }
+  var s = SITUATIONS[gi];
+  var answered = picks[gi] !== undefined;
+  var html =
+    '<div class="gtop">' +
+      '<div class="gmeta">' +
+        '<span class="scene-tag">' + esc(s.scene) + '</span>' +
+        '<span class="age-tag">' + esc(s.emoji) + ' ' + esc(s.age) + '</span>' +
+        '<span class="scene-tag">상황 ' + (gi+1) + ' / ' + SITUATIONS.length + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<p class="gwhere">' + esc(s.intro) + '</p>' +
+    '<p class="gq">' + (mode === 'attack' ? '지금, 무엇을 할까요? (30초 안에 6개 상황)' : '가장 알맞은 것을 고르세요.') + '</p>' +
+    '<div class="opts">' + s.options.map(function(o, k){
+      var cls = 'opt';
+      if(answered && mode === 'practice'){
+        if(o.ok) cls += ' correct';
+        if(picks[gi] === k && !o.ok) cls += ' wrong';
+        if(picks[gi] === k) cls += ' chosen';
+      }
+      return '<button type="button" class="' + cls + '" data-k="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="mark">' + (answered && mode === 'practice' ? (o.ok ? '✓' : (picks[gi] === k ? '✕' : (k+1))) : (k+1)) + '</span>' +
+        '<span>' + esc(o.t) + '</span></button>';
+    }).join('') + '</div>' +
+    (answered && mode === 'practice' ? feedbackHTML(gi, picks[gi]) : '');
+
+  gameCard.innerHTML = html;
+  if(!answered){
+    $$('.opt', gameCard).forEach(function(b){
+      b.addEventListener('click', function(){ choose(+b.getAttribute('data-k')); });
+    });
+  } else if(mode === 'practice'){
+    var nb = $('#gNext', gameCard);
+    if(nb) nb.addEventListener('click', function(){
+      gi++; picks[gi] = undefined; renderGame();
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+}
+function feedbackHTML(i, k){
+  var s = SITUATIONS[i], o = s.options[k], right = !!o.ok;
+  return '<div class="fb ' + (right ? 'good' : 'bad') + '">' +
+    '<div class="fhead">' + (right ? '✅ 정답이에요' : '❌ 조금 위험한 선택이에요') + '</div>' +
+    '<div class="frow"><span class="lb">아이 상태</span><span class="tx">' + esc(o.out) + '</span></div>' +
+    '<div class="frow"><span class="lb">간호학 해설</span><span class="tx">' + esc(o.why) + '</span></div>' +
+    (right ? '' : '<div class="frow"><span class="lb">정답은</span><span class="tx">' +
+      esc(s.options.filter(function(x){ return x.ok; })[0].t) + '</span></div>') +
+    '<div class="gfoot"><span style="font-size:12.5px;color:var(--ink-faint)">상황 ' + (i+1) + ' / ' + SITUATIONS.length + '</span>' +
+    '<button class="btn primary small" type="button" id="gNext">' +
+      (i + 1 < SITUATIONS.length ? '다음 상황 ▶' : '결과 보기 ▶') + '</button></div>' +
+  '</div>';
+}
+function choose(k){
+  if(locked) return;
+  if(mode === 'attack' && !clock.running) return;
+  if(picks[gi] !== undefined && mode === 'practice') return;
+  picks[gi] = k;
+  var o = SITUATIONS[gi].options[k];
+  if(mode === 'practice'){
+    renderGame();
+    var fb = $('.fb', gameCard);
+    if(fb) fb.scrollIntoView({behavior:'smooth', block:'nearest'});
+    return;
+  }
+  /* time attack */
+  locked = true;
+  var good = !!o.ok;
+  flashEl.className = 'flash ' + (good ? 'good' : 'bad');
+  flashEl.innerHTML = '<div><div class="fico">' + (good ? '✅' : '❌') + '</div>' +
+    '<div class="fmsg">' + (good ? '정답!' : '위험해요!') + '</div>' +
+    '<div class="fsub">' + esc(good ? o.out : o.out) + '</div></div>';
+  flashEl.hidden = false;
+  setTimeout(function(){
+    if(!clock.running) return;
+    flashEl.hidden = true;
+    locked = false;
+    gi++;
+    if(gi >= SITUATIONS.length){ finishAttack('done'); }
+    else { renderGame(); }
+  }, 1150);
+}
+function finishAttack(reason){
+  clock.running = false;
+  if(clock.id){ clearInterval(clock.id); clock.id = null; }
+  flashEl.hidden = true;
+  locked = false;
+  renderGameResult(reason);
+}
+function renderGameResult(reason){
+  markDone('game');
+  var correct = 0;
+  picks.forEach(function(p, i){
+    if(p !== undefined && SITUATIONS[i].options[p].ok) correct++;
+  });
+  var total = SITUATIONS.length;
+  var answered = picks.filter(function(p){ return p !== undefined; }).length;
+  var timeUsed = mode === 'attack' ? ((30000 - clock.left) / 1000) : 0;
+  var head, sub;
+  if(reason === 'time'){
+    head = '⏰ 시간 초과';
+    sub = '밤 11시, 30초가 지나갔어요. ' + answered + '개 상황에 답했고 그중 ' + correct + '개를 맞혔아요.';
+  } else if(correct === total){
+    head = '🌙 완벽해요';
+    sub = mode === 'attack'
+      ? '30초 안에 6개 상황 모두 정확하게 판단했어요. 당황하지 않고 몸에 익었네요!'
+      : '6개 상황을 모두 정확하게 판단했어요.';
+  } else if(correct >= 4){
+    head = '👍 잘하고 있어요';
+    sub = '6개 중 ' + correct + '개를 맞혔어요. 아래 해설에서 틀린 상황만 확인하면 충분해요.';
+  } else {
+    head = '🌱 지금이 배울 때예요';
+    sub = '6개 중 ' + correct + '개를 맞혔어요. 해설을 읽고 한 번 더 도전해 보세요.';
+  }
+  var grade = mode === 'attack'
+    ? (reason === 'time' ? '🌙 타임어택 · 30초 초과' : '🌙 타임어택 · ' + timeUsed.toFixed(1) + '초 사용')
+    : '🌤️ 일반 연습 모드';
+
+  var review = SITUATIONS.map(function(s, i){
+    var p = picks[i];
+    var my = p === undefined ? '답하지 못했어요' : s.options[p].t;
+    var ok = p !== undefined && s.options[p].ok;
+    var rightTxt = s.options.filter(function(x){ return x.ok; })[0];
+    return '<div class="rev">' +
+      '<div class="rt"><span class="' + (ok ? 'ok-ic' : 'no-ic') + '">' + (p === undefined ? '⏰' : (ok ? '✅' : '❌')) + '</span>' +
+        '상황 ' + (i+1) + ' · ' + esc(s.age) + ' · ' + esc(s.scene) + '</div>' +
+      '<p class="rq">' + esc(s.intro) + '</p>' +
+      '<div class="rline"><span class="lb">내 선택</span><span class="' + (ok ? 'ok-ic' : 'no-ic') + '">' + esc(my) + '</span></div>' +
+      (ok ? '' : '<div class="rline"><span class="lb">정답</span><span>' + esc(rightTxt.t) + '</span></div>') +
+      '<details><summary>아이 상태 · 간호학 해설 보기</summary>' +
+        '<p class="rwhy"><b>아이 상태</b> — ' + esc(p === undefined ? '시간이 지나 상황이 지나갔어요.' : s.options[p].out) + '</p>' +
+        '<p class="rwhy"><b>해설</b> — ' + esc(rightTxt.why) + '</p>' +
+      '</details>' +
+    '</div>';
+  }).join('');
+
+  gameCard.innerHTML = '<div class="result-hero">' +
+      '<div class="big">' + correct + '<small> / ' + total + '</small></div>' +
+      '<h3>' + head + '</h3>' +
+      '<p>' + esc(sub) + '</p>' +
+      '<span class="grade">' + esc(grade) + '</span>' +
+    '</div>';
+  gameResult.innerHTML =
+    '<div class="review">' + review + '</div>' +
+    '<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">' +
+      '<button class="btn primary" type="button" id="gRetry">↺ 다시 도전</button>' +
+      (mode === 'attack' ? '<button class="btn" type="button" id="gPractice">🌤️ 일반 모드로</button>'
+                         : '<button class="btn" type="button" id="gAttack">🌙 타임어택 도전</button>') +
+    '</div>';
+  var r = $('#gRetry'), pa = $('#gPractice'), at = $('#gAttack');
+  if(r) r.addEventListener('click', function(){ setMode(mode); });
+  if(pa) pa.addEventListener('click', function(){ setMode('practice'); });
+  if(at) at.addEventListener('click', function(){ setMode('attack'); });
+  if(mode !== 'attack') document.body.classList.remove('night','timeattack');
+}
+$('#modePractice').addEventListener('click', function(){ setMode('practice'); });
+$('#modeAttack').addEventListener('click', function(){ setMode('attack'); });
+$('#gameReset').addEventListener('click', function(){ setMode(mode); });
+setMode('practice');
+
+/* ============================================================
+   4) 판단 도우미
+   ============================================================ */
+var RED_TXT = {
+  lethargy:'잘 깨지 않거나 축 늘어져 있어요',
+  breath:'끙끙거리며 숨쉬거나 숨이 매우 빨라요',
+  color:'입술·손톱이 푸르스름하거나 피부가 얼룩덜룩해요',
+  rash:'눌러도 사라지지 않는 점 모양 발진이 있어요',
+  seizure:'경련을 했어요'
+};
+var AGE_TXT = {'0':'생후 3개월 미만', '3':'생후 3~5개월', '6':'생후 6개월 이후'};
+
+$('#jGo').addEventListener('click', function(){
+  var age = $('#jAge').value;
+  var tempRaw = $('#jTemp').value;
+  var temp = parseFloat(tempRaw);
+  if(!age){ toast('① 아이 월령을 먼저 골라 주세요.'); $('#jAge').focus(); return; }
+  if(tempRaw === '' || isNaN(temp)){ toast('② 체온을 숫자로 입력해 주세요.'); $('#jTemp').focus(); return; }
+  if(temp < 34 || temp > 43){ toast('체온을 다시 확인해 주세요 (34~43℃).'); $('#jTemp').focus(); return; }
+
+  var site = $('#jSite').value;
+  var days = parseInt($('#jDays').value, 10) || 0;
+  var flags = $$('input[name="jFlag"]:checked').map(function(c){ return c.value; });
+  var reds = flags.filter(function(f){ return !!RED_TXT[f]; });
+  var hasUrine = flags.indexOf('urine') > -1;
+  var poor = flags.indexOf('poor') > -1;
+  var well = flags.indexOf('well') > -1;
+  var siteInfo = SITES[site];
+  var fever = temp >= siteInfo.cut;
+
+  var level = 'watch', title = '', summary = '', reasons = [], acts = [];
+
+  reasons.push('잰 부위(' + siteInfo.name + ') 기준 ' + siteInfo.cut.toFixed(1) + '℃ 이상이 발열 → 지금 ' + temp.toFixed(1) + '℃는 ' + (fever ? '<b>발열 범위</b>' : '발열 기준 아래'));
+
+  if(reds.length){
+    level = 'emergency';
+    title = '지금 바로 119 · 응급실';
+    summary = '체온 숫자와 상관없이 위험 신호가 ' + reds.length + '개 보여요. 해열제를 먹이고 지켜보지 말고 지금 바로 도움을 요청하세요.';
+    reasons.push('위험 신호: ' + reds.map(function(r){ return RED_TXT[r]; }).join(' / '));
+    acts.push('지금 119에 전화하거나 가까운 응급실로 갑니다.');
+    acts.push('이동 중 아이를 흔들지 말고 숨쉬는 모습, 경련 시간, 의식 상태를 살펴 알려 주세요.');
+    acts.push('해열제를 먼저 먹이면 상태 판단이 흐려질 수 있어요. 먹였다면 종류와 시각을 기억해 두세요.');
+  } else if(age === '0'){
+    if(temp >= 38.0){
+      level = 'emergency';
+      title = '생후 3개월 미만 발열: 바로 응급실';
+      summary = '아이가 괜찮아 보여도 3개월 미만에서 38℃ 이상이면 진료가 먼저예요.';
+      reasons.push('생후 3개월 미만 38℃ 이상은 컨디션이 좋아도 응급실 진료 대상이에요.');
+      acts.push('해열제를 먹이고 지켜보지 말고 바로 진료를 받아요.');
+      acts.push('출발 전 E-Gen에서 가까운 응급실·달빛어린이병원 운영 시간을 확인하세요.');
+      acts.push('겨드랑이 체온도 함께 재서 의료진에게 알려 주세요.');
+    } else if(fever || temp >= 37.5 || poor || hasUrine){
+      level = 'today';
+      title = '오늘 중 소아과 진료를 권해요';
+      summary = '38℃에는 못 미치지만 3개월 미만은 미열도 가볍게 보지 않아요. 38℃ 이상이 되면 바로 응급실이에요.';
+      reasons.push('생후 3개월 미만은 37.5℃ 이상(또는 잰 부위의 발열 기준 이상)이면 소아청소년과 진료를 권해요.');
+      if(poor) reasons.push('평소보다 잘 먹지 않고 잘 놀지 않아요.');
+      if(hasUrine) reasons.push('6시간 넘게 소변이 없어 탈수 여부를 봐야 해요.');
+      acts.push('가까운 소아청소년과에 전화해 지금 가도 되는지 먼저 물어보세요.');
+      acts.push('가는 동안 수유는 조금씩 자주, 얇게 입혀 주세요.');
+    } else {
+      level = 'watch';
+      title = '지금은 발열 기준 아래예요';
+      summary = '체온은 발열 범위가 아니지만 3개월 미만은 38℃ 이상이 되면 바로 진료예요.';
+      acts.push('얇게 입히고 수유·소변·반응을 30분~1시간 간격으로 확인하세요.');
+      acts.push('38℃ 이상이 되면 응급실·달빛어린이병원으로 바로 가세요.');
+    }
+  } else if(age === '3'){
+    if(fever && temp >= 39){
+      level = 'today';
+      title = '오늘 중 진료가 필요해요';
+      summary = '생후 3~5개월에서 39℃ 이상은 진료 대상이에요.';
+      reasons.push('생후 3~5개월은 39℃ 이상이면 진료를 받아요.');
+      if(days >= 2) reasons.push('열이 2일 이상 이어지고 있어요.');
+      if(hasUrine) reasons.push('6시간 넘게 소변이 없어요.');
+      if(poor) reasons.push('평소보다 잘 먹지 않고 잘 놀지 않아요.');
+      acts.push('야간·휴일이면 E-Gen에서 달빛어린이병원을 찾아 진료를 받으세요.');
+      acts.push('열 기록표를 만들어 가면 진료가 빨라져요.');
+    } else if(fever){
+      level = 'watch';
+      title = '집에서 지켜보되, 반응을 잘 살펴요';
+      summary = '38℃대는 수유와 반응을 보면서 지켜볼 수 있어요. 39℃ 이상이거나 처지면 진료예요.';
+      reasons.push('생후 3~5개월 38℃대는 수유·반응을 관찰하는 단계예요.');
+      if(poor) { level = 'today'; title = '오늘 중 진료를 권해요'; summary = '38℃대라도 잘 먹지 않고 처지면 진료가 필요해요.'; }
+      if(hasUrine) { level = 'today'; title = '오늘 중 진료를 권해요'; summary = '소변이 6시간 넘게 없으면 탈수 여부를 확인해야 해요.'; }
+      acts.push('수유는 조금씩 자주, 얇게 입혀 주세요.');
+      acts.push('39℃ 이상으로 오르거나 축 처지면 바로 진료를 받아요.');
+    } else if(poor || hasUrine || days >= 2){
+      level = 'today';
+      title = '오늘 중 진료를 권해요';
+      summary = '체온은 기준 아래지만 상태나 기간이 진료를 권하는 쪽이에요.';
+      if(poor) reasons.push('평소보다 잘 먹지 않고 잘 놀지 않아요.');
+      if(hasUrine) reasons.push('6시간 넘게 소변이 없어요.');
+      if(days >= 2) reasons.push('열이 2일 이상 이어지고 있어요.');
+      acts.push('소아청소년과 진료를 받아 보세요. 야간이면 달빛어린이병원을 확인하세요.');
+    } else {
+      level = 'normal';
+      title = '지금은 발열 기준 아래예요';
+      summary = '체온도 상태도 괜찮아 보여요. 수분과 반응을 지켜봐 주세요.';
+      acts.push('물·모유·분유를 조금씩 자주 주세요. (생후 6개월 미만은 의료진 안내 없이 물을 따로 먹이지 않아요)');
+      acts.push('38℃ 이상으로 오르거나 처지면 이 도우미로 다시 확인하세요.');
+    }
+  } else {
+    /* 6개월 이후 */
+    if(temp >= 40){
+      level = 'today';
+      title = '오늘 중 진료를 권해요';
+      summary = '40℃ 이상은 아이가 잘 놀더라도 진료를 받아 보는 것이 안전해요.';
+      reasons.push('40℃ 이상의 고열은 진료를 권하는 범위예요.');
+      acts.push('수분을 조금씩 자주 주고, 진료 전까지 상태를 기록해 두세요.');
+      acts.push('야간·휴일이면 E-Gen에서 달빛어린이병원을 찾아보세요.');
+    } else if(poor || hasUrine){
+      level = 'today';
+      title = '오늘 중 진료가 필요해요';
+      summary = '체온 숫자보다 아이 상태가 기준이에요. 지금은 진료를 받는 편이 안전해요.';
+      if(poor) reasons.push('평소보다 잘 먹지 않고 잘 놀지 않아요 — 숫자가 낮아도 진료 신호예요.');
+      if(hasUrine) reasons.push('6시간 넘게 소변이 없어 탈수 여부를 확인해야 해요.');
+      if(days >= 2) reasons.push('열이 2일 이상 이어지고 있어요.');
+      acts.push('열 기록표를 만들어 가면 진료가 빨라져요.');
+      acts.push('야간·휴일이면 달빛어린이병원, 낮이면 소아청소년과를 이용하세요.');
+    } else if(days >= 2){
+      level = 'today';
+      title = '열이 이틀 넘었어요: 진료를 받아 보세요';
+      summary = '열이 48시간 이상 이어지면 원인을 확인하는 진료가 필요해요.';
+      reasons.push('열이 2일(48시간) 이상 지속되고 있어요.');
+      acts.push('소아청소년과에서 진료를 받아 보세요.');
+      acts.push('열 기록표에 열의 흐름을 적어 가면 도움이 돼요.');
+    } else if(fever){
+      level = 'watch';
+      title = '집에서 돌봐도 괜찮아 보여요';
+      summary = '열은 있지만 아이가 잘 놀고 잘 먹고 소변도 잘 봐요. 숫자보다 상태를 보세요.';
+      reasons.push('생후 6개월 이후에는 39℃여도 잘 놀면 집에서 돌볼 수 있어요.');
+      acts.push('얇은 옷 한 겹, 수분을 조금씩 자주 주세요.');
+      acts.push('힘들어할 때만 해열제를 한 가지, 라벨의 체중 기준 용량으로 먹여요.');
+      acts.push('처지거나 숨이 빨라지거나 소변이 줄면 바로 진료를 받아요.');
+    } else {
+      level = 'normal';
+      title = '지금은 발열 기준 아래예요';
+      summary = '체온은 발열 범위가 아니고 상태도 괜찮아 보여요.';
+      acts.push('수분과 반응을 지켜보고, 38℃ 이상으로 오르면 다시 확인해 보세요.');
+    }
+  }
+
+  if(!well && !poor && !reds.length && level === 'watch' && fever){
+    reasons.push('"잘 놀고 잘 먹고 소변도 잘 봄"에 체크하지 않았다면, 그 부분을 한 번 더 살펴보세요.');
+  }
+
+  var LEVEL_LABEL = {
+    emergency:'🚨 응급 · 지금 바로',
+    today:'🏥 오늘 중 진료',
+    watch:'🏠 집에서 돌보기',
+    normal:'🌡️ 관찰'
+  };
+
+  var html =
+    '<div class="result ' + level + '">' +
+      '<span class="level">' + LEVEL_LABEL[level] + '</span>' +
+      '<h3>' + title + '</h3>' +
+      '<p class="rsum">' + summary + '</p>' +
+      '<div style="font-size:12.6px;font-weight:800;color:var(--ink-faint);margin-bottom:6px;letter-spacing:.02em">판단 근거</div>' +
+      '<ul class="reasons">' + reasons.map(function(r){ return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      '<div class="actbox"><div class="ah">이렇게 하세요</div><ul>' + acts.map(function(a){ return '<li>' + a + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="linkrow">' +
+        '<a class="btn primary" href="https://www.e-gen.or.kr/" target="_blank" rel="noopener">🏥 응급의료포털 E-Gen 열기 ↗</a>' +
+        '<a class="btn" href="tel:119">☎️ 119 전화</a>' +
+        '<button class="btn" type="button" data-goto="record">📋 열 기록표 만들기</button>' +
+      '</div>' +
+      '<div class="guide">' +
+        '<div class="gh">어디로 갈까? 한눈에 보기</div>' +
+        '<table><tbody>' +
+          '<tr><th>🚑 119 · 응급실</th><td>위험 신호 5가지, 생후 3개월 미만 38℃ 이상, 경련 · 호흡 이상</td></tr>' +
+          '<tr><th>🌙 달빛어린이병원</th><td>평일 밤·휴일의 소아 경증 환자 외래 진료 · 출발 전 E-Gen에서 운영 시간 확인</td></tr>' +
+          '<tr><th>🏥 소아청소년과</th><td>열이 이틀 넘게 지속, 잘 못 먹고 소변이 줄 때, 낮 시간 진료</td></tr>' +
+        '</tbody></table>' +
+      '</div>' +
+      '<p class="note" style="margin-top:14px">이 도우미는 보호자 교육용이며 진단을 대신하지 않아요. 판단이 어렵거나 아이 상태가 걱정되면 결과와 관계없이 진료를 받거나 119에 전화하세요.</p>' +
+    '</div>';
+
+  var out = $('#jOut');
+  out.innerHTML = html;
+  markDone('judge');
+  $$('[data-goto]', out).forEach(function(b){
+    b.addEventListener('click', function(){ goto(b.getAttribute('data-goto')); });
+  });
+  out.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* ============================================================
+   5) 1분 열 기록표
+   ============================================================ */
+var DAYS = ['일','월','화','수','목','금','토'];
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmtDT(v){
+  if(!v) return '';
+  var d = new Date(v);
+  if(isNaN(d.getTime())) return '';
+  return (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + DAYS[d.getDay()] + ') ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function nowLocalValue(){
+  var d = new Date();
+  d.setSeconds(0, 0);
+  var off = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - off).toISOString().slice(0, 16);
+}
+$('#recNow').addEventListener('click', function(){
+  $('#recStart').value = nowLocalValue();
+  toast('지금 시각으로 채웠어요.');
+});
+var recAge = $('#recAge');
+recAge.addEventListener('input', function(){
+  var v = recAge.value;
+  $('#recAgeWarn').classList.toggle('show', v !== '' && parseInt(v, 10) < 3);
+});
+
+var lastRecordText = '';
+
+function buildRecord(){
+  var age = recAge.value.trim();
+  var start = $('#recStart').value;
+  var temp = $('#recTemp').value.trim();
+  var site = $('#recSite').value;
+  if(age === ''){ toast('아이 나이(개월)를 적어 주세요.'); recAge.focus(); return; }
+  if(temp === '' || isNaN(parseFloat(temp))){ toast('최고 체온을 숫자로 적어 주세요.'); $('#recTemp').focus(); return; }
+
+  var med1 = $('#med1Type').value, med1T = $('#med1Time').value, med1D = $('#med1Dose').value.trim();
+  var med2 = $('#med2Type').value, med2T = $('#med2Time').value, med2D = $('#med2Dose').value.trim();
+  var feed = $('#recFeed').value, feedLast = $('#recFeedLast').value;
+  var urine = $('#recUrine').value, urineN = $('#recUrineCount').value.trim();
+  var syms = $$('input[name="recSym"]:checked').map(function(c){ return c.value; });
+  var flags = $$('input[name="recFlag"]:checked').map(function(c){ return c.value; });
+  var memo = $('#recMemo').value.trim();
+
+  var siteName = SITES[site].name;
+  var ageTxt = '만 ' + age + '개월' + (parseInt(age,10) < 3 ? ' (생후 3개월 미만)' : '');
+  var startTxt = fmtDT(start) || '미기록';
+  var tempTxt = parseFloat(temp).toFixed(1) + '℃ · ' + siteName;
+
+  function medTxt(type, when, dose){
+    if(!type) return '먹이지 않음';
+    var s = type;
+    if(dose) s += ' · ' + dose;
+    s += ' — ' + (fmtDT(when) || '시각 미기록');
+    return s;
+  }
+  var feedTxt = feed + (feedLast ? ' (마지막 수유 ' + feedLast + ')' : '');
+  var urineTxt = urine + (urineN !== '' ? ' (오늘 ' + urineN + '회)' : '');
+  var symTxt = syms.length ? syms.join(', ') : '없음';
+  var flagTxt = flags.length ? flags.join(' / ') : '없음';
+
+  var rows = [
+    ['아이 나이', ageTxt],
+    ['처음 열난 시각', startTxt],
+    ['최고 체온', tempTxt],
+    ['해열제 1차', medTxt(med1, med1T, med1D)],
+    ['해열제 2차', medTxt(med2, med2T, med2D)],
+    ['수유·식사', feedTxt],
+    ['소변(기저귀)', urineTxt],
+    ['동반 증상', symTxt],
+    ['위험 신호', flagTxt]
+  ];
+  if(memo) rows.push(['보호자 메모', memo]);
+
+  $('#roRows').innerHTML = rows.map(function(r){
+    return '<div class="rorow"><div class="rk">' + esc(r[0]) + '</div><div class="rv">' + esc(r[1]) + '</div></div>';
+  }).join('');
+  $('#roDate').innerHTML = '작성 ' + fmtDT(nowLocalValue()) + '<br>' + (start ? '' : '· 처음 열난 시각을 비워 두면<br>의료진이 흐름을 알기 어려워요');
+
+  var alertBox = $('#roAlert');
+  if(flags.length){
+    alertBox.hidden = false;
+    alertBox.textContent = '🚨 위험 신호가 기록되어 있어요. 지금 바로 119 또는 응급실로 가세요.';
+  } else {
+    alertBox.hidden = true;
+  }
+
+  lastRecordText =
+    '[소아과 진료 전 열 기록표]\n' +
+    '· 아이 나이: ' + ageTxt + '\n' +
+    '· 처음 열난 시각: ' + startTxt + '\n' +
+    '· 최고 체온: ' + tempTxt + '\n' +
+    '· 해열제 1차: ' + medTxt(med1, med1T, med1D) + '\n' +
+    '· 해열제 2차: ' + medTxt(med2, med2T, med2D) + '\n' +
+    '· 수유·식사: ' + feedTxt + '\n' +
+    '· 소변(기저귀): ' + urineTxt + '\n' +
+    '· 동반 증상: ' + symTxt + '\n' +
+    '· 위험 신호: ' + flagTxt + '\n' +
+    (memo ? '· 보호자 메모: ' + memo + '\n' : '') +
+    (flags.length ? '\n※ 위험 신호가 있어 119·응급실 이용이 필요합니다.\n' : '') +
+    '· 작성: ' + fmtDT(nowLocalValue()) + ' (보호자 관찰 기록, 진단 아님)';
+
+  $('#recOutWrap').classList.add('show');
+  markDone('record');
+  $('#recOutWrap').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('#recBuild').addEventListener('click', buildRecord);
+
+function copyText(text){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '복사했어요. 메시지에 붙여넣어 보세요.' : '복사가 안 됐어요. 인쇄를 이용해 주세요.');
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){
+      toast('복사했어요. 메시지에 붙여넣어 보세요.');
+    }).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+$('#recCopy').addEventListener('click', function(){
+  if(!lastRecordText){ toast('먼저 기록표를 만들어 주세요.'); return; }
+  copyText(lastRecordText);
+});
+$('#recPrint').addEventListener('click', function(){
+  if(!$('#recOutWrap').classList.contains('show')){ toast('먼저 기록표를 만들어 주세요.'); return; }
+  window.print();
+});
+$('#recAgain').addEventListener('click', function(){
+  $('#recOutWrap').classList.remove('show');
+  $('#panel-record').scrollIntoView({behavior:'smooth', block:'start'});
+  recAge.focus();
+});
+
+/* initial state */
+goto('myth');
+})();
+</script>
+</body>
+</html>
